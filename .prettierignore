@@ -1,0 +1,11 @@
+.next
+node_modules
+.claude
+.husky
+package-lock.json
+skills-lock.json
+coverage
+playwright-report
+test-results
+.lighthouseci
+docs/source
