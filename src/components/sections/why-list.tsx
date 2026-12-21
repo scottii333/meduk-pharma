@@ -62,7 +62,7 @@ export function WhyList({ reasons }: WhyListProps) {
             ref={(node) => {
               rows.current[index] = node;
             }}
-            className="flex flex-col justify-center gap-4 border-t border-sage-300/25 py-14 lg:min-h-[60svh] lg:py-0"
+            className="flex flex-col justify-center gap-4 border-t border-sage-300/25 py-14 lg:min-h-[42svh] lg:py-0"
           >
             <span aria-hidden="true" className="font-display text-6xl text-signal italic lg:hidden">
               0{index + 1}
