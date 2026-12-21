@@ -1,10 +1,9 @@
-import Image from "next/image";
-
-import aboutPhoto from "@/assets/images/about.webp";
 import { Reveal } from "@/components/motion/reveal";
 import { ScrubText } from "@/components/motion/scrub-text";
 import { Container } from "@/components/ui/container";
+import { MediaFrame } from "@/components/ui/media-frame";
 import { ABOUT } from "@/content/about";
+import { MEDIA } from "@/content/media";
 
 const LABEL = "text-sm font-semibold tracking-widest text-forest-700 uppercase";
 
@@ -26,13 +25,7 @@ export function AboutSection() {
               data-reveal
               className="relative aspect-4/5 w-full max-w-xs overflow-hidden rounded-t-full bg-sage-200 lg:max-w-none"
             >
-              <Image
-                src={aboutPhoto}
-                alt={ABOUT.photoAlt}
-                fill
-                sizes="(min-width: 1024px) 24rem, 20rem"
-                className="object-cover"
-              />
+              <MediaFrame media={MEDIA.about} sizes="(min-width: 1024px) 24rem, 20rem" />
             </div>
           </div>
           <div className="flex flex-col gap-14 lg:col-span-8 lg:gap-20">

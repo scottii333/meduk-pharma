@@ -1,10 +1,9 @@
-import Image from "next/image";
-
 import { HeroParallax } from "@/components/motion/hero-parallax";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import heroPhoto from "@/assets/images/hero.webp";
+import { MediaFrame } from "@/components/ui/media-frame";
 import { HERO } from "@/content/home";
+import { MEDIA } from "@/content/media";
 
 /**
  * Full-screen photo on deep forest: the plain headline sits bottom left over the photo's empty side,
@@ -15,15 +14,14 @@ export function HeroSection() {
     // Pulled up under the transparent sticky header (5rem).
     <section id="top" aria-labelledby="hero-title" className="-mt-20">
       <HeroParallax className="relative isolate h-svh min-h-144 overflow-hidden bg-forest-950 text-paper">
-        <Image
-          data-photo
-          src={heroPhoto}
-          alt={HERO.photoAlt}
-          fill
-          preload
-          sizes="100vw"
-          className="-z-20 animate-photo-settle object-cover object-[78%_center] md:object-center"
-        />
+        <div data-photo className="absolute inset-0 -z-20 animate-photo-settle">
+          <MediaFrame
+            media={MEDIA.hero}
+            sizes="100vw"
+            isHero
+            className="object-[78%_center] md:object-center"
+          />
+        </div>
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-linear-to-t from-forest-950 via-forest-950/55 to-forest-950/10 lg:bg-linear-to-r lg:from-forest-950/85 lg:via-forest-950/35 lg:to-transparent"
