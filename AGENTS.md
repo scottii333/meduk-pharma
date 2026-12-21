@@ -108,13 +108,13 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 
 | Concern   | Choice                                                                                      |
 | --------- | ------------------------------------------------------------------------------------------- |
-| Framework | Next.js 16.4 App Router, `cacheComponents` and `partialPrefetching` on, `src/` directory    |
+| Framework | Next.js 16.4 App Router, static export (`output: "export"`), `src/` directory               |
 | UI        | React 19.3, TypeScript strict with `noUncheckedIndexedAccess`                               |
 | Styling   | Tailwind CSS v4, CSS-first: tokens in `@theme` in `src/app/globals.css`, no config file     |
 | Motion    | `gsap` + `@gsap/react`, registered once in `src/lib/gsap.ts` (see §12)                      |
 | Classes   | `cn()` in `src/lib/cn.ts` (`tailwind-merge`): a class passed in always beats a built-in one |
 | Icons     | `lucide-react`, always `aria-hidden="true"` next to visible text                            |
-| Fonts     | Instrument Serif (display) and Geist (text) via `next/font/google`                          |
+| Fonts     | Newsreader (display, variable with optical size) and Geist (text) via `next/font/google`    |
 | Quality   | ESLint (Next + full jsx-a11y strict), Prettier + Tailwind plugin, Knip, Husky               |
 | Tests     | Vitest + Testing Library + user-event, Playwright + axe-core, Lighthouse CI                 |
 
@@ -147,7 +147,7 @@ docs/source/            Client source files (gitignored)
 - **Server Components by default.** Add `"use client"` only to the smallest interactive leaf (motion wrappers, mobile nav, forms). Never on a page or section.
 - Pages stay thin: a page composes sections, a section composes `ui/` primitives, data comes from `content/`.
 - Import with the `@/` alias (`@/*` → `src/*`). No barrel `index.ts` files.
-- Under Cache Components, wrap dynamic data in `<Suspense>` and keep the static shell large. Never call `new Date()` outside a `"use cache"` function.
+- **Static export, no server (owner rule).** The site is hosted on cPanel as plain files, so everything must render at build time: no cookies, headers, rewrites, redirects, Server Actions or default image loader. `cacheComponents` is off because it rejects the `dynamic = "force-static"` that metadata route handlers need under `output: "export"`. Each of `robots.ts`, `sitemap.ts`, `manifest.ts`, `icon`, `apple-icon` and `opengraph-image` exports `dynamic = "force-static"`.
 
 ## 7. Naming
 
@@ -183,9 +183,9 @@ docs/source/            Client source files (gitignored)
   - `signal` `#C8F169` is the lime accent. Only on `forest-900`/`forest-950` (9.8–12.7:1) or as decoration. Never as text on paper.
   - `sage-100` `#E4EBE3` and `sage-200` `#CBD8CB` for quiet surfaces. `field` `#6C7C76` for input borders (4.1:1, UI needs 3:1).
 - Container: `mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8` (**1280px**). The 16px gutter at 320px is mandatory. Only section backgrounds may run full-bleed; content stays in the container.
-- **Desktop is laptop-sized (owner rule).** Most visitors use phones or 1280–1536px laptops, so design desktop for 1280–1440 and keep it from feeling oversized: display headline at most 64px (`4rem`), section titles at most 44px, section padding at most about 140px. Larger screens only centre the 1280px content.
+- **Desktop is laptop-sized (owner rule).** Most visitors use phones or 1280–1536px laptops, so design desktop for 1280–1440 and keep it from feeling oversized: display headline at most 56px (`3.5rem`), section titles at most 44px, section padding at most about 140px. Larger screens only centre the 1280px content.
 - **Shape language:** the apothecary arch (full-radius top, flat bottom), the disc (circle), the pill (buttons), hairline rows, and sheets with large rounded top corners that overlap the section above. No diagonal ribbons, no leaf corners: those belong to TriVX.
-- **Type:** Instrument Serif for display and section titles (400, with its italic for one emphasised word at most), Geist for everything else. Never faux-bold the serif.
+- **Type:** Newsreader for display and section titles (variable, optical size; 400, with its italic for one emphasised word at most), Geist for everything else. Never faux-bold the serif.
 
 ## 10. Responsive: 320px is the baseline
 
@@ -226,8 +226,8 @@ docs/source/            Client source files (gitignored)
 
 - Performance ≥ 95. Accessibility, Best Practices and SEO = 100.
 - LCP < 2.0s, CLS < 0.05, TBT < 200ms, INP < 200ms. First-load JS per route < 150 KB gzip.
-- Images: `next/image`, static imports from `src/assets/images/`, WebP (Turbopack cannot read AVIF; `next/image` serves AVIF/WebP at request time). Only the LCP image, the hero photo, gets `preload`.
-- Fonts: `next/font` only, Instrument Serif and Geist only.
+- Images: `next/image` with `images.unoptimized` (a static export has no image server), static imports from `src/assets/images/`, already resized and compressed WebP (Turbopack cannot read AVIF). Only the LCP image, the hero photo, gets `preload`.
+- Fonts: `next/font` only, Newsreader and Geist only.
 - No client-side fetching for static content. Third-party scripts through `next/script` with `lazyOnload`. `next/dynamic` for heavy client pieces below the fold.
 
 ## 14. Accessibility: WCAG 2.2 AA
