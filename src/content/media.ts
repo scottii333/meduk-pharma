@@ -20,6 +20,7 @@ export const MEDIA = {
   hero: {
     image: hero,
     alt: "Green and white capsules beside a foil blister pack on a dark green surface",
+    video: "/video/hero.mp4",
   },
   distribution: {
     image: distribution,
@@ -40,5 +41,6 @@ export const MEDIA = {
   about: {
     image: about,
     alt: "Insulated cargo crates being loaded into an aircraft at dawn",
+    video: "/video/about.mp4",
   },
 } as const satisfies Record<string, Media>;
