@@ -10,14 +10,19 @@ function ValueRun({ isHidden = false }: { isHidden?: boolean }) {
       aria-label={isHidden ? undefined : VALUES_SECTION.title}
       aria-hidden={isHidden || undefined}
       className={cn(
-        "flex shrink-0 items-center motion-reduce:shrink motion-reduce:flex-wrap",
+        "flex shrink-0 items-center motion-reduce:mx-auto motion-reduce:w-full motion-reduce:max-w-site motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-x-8 motion-reduce:gap-y-1 motion-reduce:px-4 motion-reduce:sm:px-6 motion-reduce:lg:px-8",
         isHidden && "motion-reduce:hidden",
       )}
     >
       {VALUES.map((value) => (
         <li key={value} className="flex items-center">
-          <span className="px-8 font-display text-display whitespace-nowrap lg:px-12">{value}</span>
-          <span aria-hidden="true" className="size-3 rounded-full bg-signal lg:size-4" />
+          <span className="px-8 font-display text-display whitespace-nowrap motion-reduce:px-0 lg:px-12 motion-reduce:lg:px-0">
+            {value}
+          </span>
+          <span
+            aria-hidden="true"
+            className="size-3 rounded-full bg-signal motion-reduce:hidden lg:size-4"
+          />
         </li>
       ))}
     </ul>
