@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Only app code produces classes; skill docs and tests must not bloat the CSS. */
+@source not "../../.claude";
+@source not "../../docs";
+@source not "../../tests";
+
+/* Brand tokens for Meduk Pharma ("modern apothecary"). Components use these classes only, never raw hex. */
+@theme {
+  --color-paper: #faf8f3;
+  --color-ink: #0e1f1b;
+  --color-ink-soft: #3a4a45;
+
+  --color-sage-100: #e4ebe3;
+  --color-sage-200: #cbd8cb;
+  /* Secondary text on the dark forest bands: 8.5:1 on forest-950. */
+  --color-sage-300: #9fc2b5;
+
+  /* 4.9:1 on paper: the lightest green that may carry text. */
+  --color-forest-600: #1a7a64;
+  /* Default for text, links and buttons on paper (6.1:1). */
+  --color-forest-700: #136b58;
+  --color-forest-800: #0f4f41;
+  --color-forest-900: #0a3a30;
+  --color-forest-950: #06241e;
+
+  /* The lime accent. Only on forest-900/950 (9.8 to 12.7:1) or as decoration, never as text on paper. */
+  --color-signal: #c8f169;
+  /* Input borders: 4.1:1 on paper, UI needs 3:1. */
+  --color-field: #6c7c76;
+  /* Form errors: 6.5:1 on paper. */
+  --color-danger: #b42318;
+
+  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+
+  /* Fluid from 320px to 1440px, capped at the laptop scale (AGENTS.md §9): 40→64, 28→44, 24→40, 26→44px. */
+  --text-display: clamp(2.5rem, 1.9rem + 2.4vw, 4rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-title--line-height: 1.05;
+  /* The scrubbed statement never drops below 24px: its faded words rely on the 3:1 large-text contrast. */
+  --text-statement: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+  --text-statement--line-height: 1.2;
+  --text-row: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem);
+  --text-row--line-height: 1.1;
+
+  /* Sheet: the rounded top of a section that overlaps the one above. */
+  --radius-sheet: 3rem;
+
+  --container-site: 80rem;
+
+  /* One easing for every UI transition, so clicks, hovers and menus feel like one system. */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* The hero art rises into place on the first paint; CSS runs it, so it never waits for JS. */
+  --animate-art-rise: art-rise 1s var(--ease-smooth) both;
+
+  @keyframes art-rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    /* Equal to the header height, so a section starts right under the header. */
+    scroll-padding-top: 5rem;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Every in-page link glides to its section; reduced motion jumps instead (rule below). */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* The page behind the open full-screen menu must not scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-forest-600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

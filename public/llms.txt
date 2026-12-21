@@ -1,0 +1,38 @@
+# Meduk Pharma
+
+> Meduk Pharma is a pharmaceutical company based in the United Kingdom and a member of Midline Investment LLC. It develops and distributes pharmaceutical products to international quality standards, across borders.
+
+Tagline: Pharmaceutical Innovation for a Healthier World.
+
+## Services
+
+- Pharmaceutical Distribution: global sourcing and delivery of high-quality, essential medicines.
+- Healthcare Solutions: developing and supporting medical innovations that respond to global health challenges.
+- Strategic Partnerships: collaborating with leading healthcare institutions and manufacturers to drive industry growth.
+- Consulting & Advisory: providing expert guidance to optimize healthcare operations and expand market reach.
+
+## Why Meduk
+
+- Innovative Products
+- Reliable Supply Chain
+- International Compliance
+- Community Impact
+
+## Vision and mission
+
+- Vision: To lead pharmaceutical innovation and improve health outcomes worldwide by delivering accessible and reliable medical solutions.
+- Mission: To deliver high-quality medicines efficiently and ethically through strategic partnerships and a resilient supply chain, empowering communities and shaping a healthier future.
+
+## Values
+
+Innovation, Integrity, Reliability, Global Responsibility, Collaboration, Excellence.
+
+## Contact
+
+- Country: United Kingdom
+- Email: info@midline-investment.com
+- Group: Midline Investment LLC, https://midline-investment.com
+
+## Pages
+
+- [Home](/): services, about, why Meduk, values and contact on one page.
