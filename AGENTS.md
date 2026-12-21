@@ -197,7 +197,9 @@ docs/source/            Client source files (gitignored)
 
 ## 11. UI/UX and copy
 
-- **No generic layouts (owner rule).** No template patterns: plain split hero, equal 3- or 4-card grid, icon-title-text rows, centred stock CTA band. Every section needs a deliberate, modern layout with GSAP-level motion in the spirit of Awwwards and GSAP showcase sites: masked text reveals, scrubbed media, pinned or horizontal sections, editorial indexes, oversized type.
+- **No generic layouts, no AI-slop components (owner rule, 2026-12-21).** Before coding a section, write one line naming its signature move (for example "a sticky stage whose photo follows the hovered service"). A section without one is not ready. Banned as a section's main idea: equal card grids, icon-title-text rows, stacked identical cards, centred stack of heading, paragraph and button, a row of pill chips, gradient blobs, glassmorphism panels, decorative blur, stock-looking placeholder imagery, and motion that is the same fade-up on every element. Every component is built for this brand, with its own states, not copied from a template or a library look. Review each finished section against the question "could this sit on any other company's site?" and rework it if yes.
+- **Media-led (owner rule).** Real photography and short looping video carry the story; type and layout frame them. Each screen shows at most one autoplaying video. Use GSAP-level motion in the spirit of Awwwards and GSAP showcase sites: masked text reveals, scrubbed media, pinned stages, editorial indexes, marquees, oversized type.
+- **Video.** Loops are muted, `playsInline`, 5 to 8 seconds, 720p at most, H.264 MP4 (plus WebM when available), at most 1.5 MB each, no audio track, stored in `public/video/`. Every video has a poster image that is already in the page (the same photo), so a video that is missing, slow or blocked still looks finished. `LoopVideo` plays only while on screen and stays on the poster under reduced motion, Save-Data and `prefers-reduced-data`. The hero video must never be the LCP element: the poster is.
 - **Concept: the modern apothecary.** Warm paper, deep forest green, one lime signal colour, serif headlines, and realistic photography cropped into arches instead of stock photos. Calm, clinical and trustworthy; generous whitespace; strong type hierarchy.
 - No emoji as icons. Inline SVG icons with `aria-hidden="true"`. No dead CTAs and no `href="#"`.
 - Every interactive element has hover, `focus-visible`, active and disabled states.
@@ -227,6 +229,7 @@ docs/source/            Client source files (gitignored)
 - Performance ≥ 95. Accessibility, Best Practices and SEO = 100.
 - LCP < 2.0s, CLS < 0.05, TBT < 200ms, INP < 200ms. First-load JS per route < 150 KB gzip.
 - Images: `next/image`, static imports from `src/assets/images/`, WebP (Turbopack cannot read AVIF; `next/image` serves AVIF/WebP at request time). Only the LCP image, the hero photo, gets `preload`.
+- Video: lazy (`preload="none"` below the fold, `metadata` in the hero), no layout shift (reserve the aspect ratio), total video weight on the homepage at most 4 MB.
 - Fonts: `next/font` only, Newsreader and Geist only.
 - No client-side fetching for static content. Third-party scripts through `next/script` with `lazyOnload`. `next/dynamic` for heavy client pieces below the fold.
 
