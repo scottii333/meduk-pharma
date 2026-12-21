@@ -37,7 +37,7 @@ export function ContactSection() {
                 <dd className="mt-1">
                   <a
                     href={`mailto:${CONTACT.email}`}
-                    className="inline-flex min-h-11 items-center font-display text-2xl break-all underline-offset-6 transition-colors duration-300 ease-smooth hover:text-signal hover:underline lg:text-3xl"
+                    className="inline-flex min-h-11 items-center font-sans text-xl font-medium break-all underline-offset-6 transition-colors duration-300 ease-smooth hover:text-signal hover:underline lg:text-2xl"
                   >
                     {CONTACT.email}
                   </a>
@@ -45,7 +45,9 @@ export function ContactSection() {
               </div>
               <div data-reveal>
                 <dt className={TERM}>{CONTACT_SECTION.rows.country}</dt>
-                <dd className="mt-1 font-display text-2xl lg:text-3xl">{CONTACT.country}</dd>
+                <dd className="mt-1 font-sans text-xl font-medium lg:text-2xl">
+                  {CONTACT.country}
+                </dd>
               </div>
               <div data-reveal>
                 <dt className={TERM}>{CONTACT_SECTION.group.label}</dt>

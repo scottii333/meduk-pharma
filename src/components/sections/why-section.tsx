@@ -32,7 +32,7 @@ export function WhySection() {
           {WHY.reasons.map((reason, index) => (
             <li key={reason.title} className={`sticky ${STICK[index]}`}>
               <div
-                className={`flex min-h-72 flex-col justify-between gap-10 rounded-t-sheet px-6 pt-8 pb-8 lg:min-h-96 lg:flex-row lg:items-end lg:px-12 lg:pt-12 lg:pb-12 ${TONE[index]}`}
+                className={`flex min-h-72 flex-col justify-between gap-10 rounded-t-sheet px-6 pt-8 pb-8 lg:min-h-80 lg:flex-row lg:items-end lg:px-12 lg:pt-12 lg:pb-12 ${TONE[index]}`}
               >
                 <span
                   aria-hidden="true"

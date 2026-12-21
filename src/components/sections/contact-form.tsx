@@ -79,7 +79,7 @@ export function ContactForm() {
       aria-labelledby="contact-form-title"
       className="flex flex-col gap-4"
     >
-      <h3 id="contact-form-title" className="font-display text-3xl tracking-tight">
+      <h3 id="contact-form-title" className="font-display text-3xl">
         {CONTACT_FORM.title}
       </h3>
       <div className="grid gap-4 sm:grid-cols-2">

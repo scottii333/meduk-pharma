@@ -190,7 +190,7 @@ export function MobileNav() {
                   <span aria-hidden="true" className="text-sm font-semibold text-signal">
                     0{index + 1}
                   </span>
-                  <span className="font-display text-4xl tracking-tight">{link.label}</span>
+                  <span className="font-display text-4xl">{link.label}</span>
                 </span>
               </a>
             ))}
