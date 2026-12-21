@@ -4,16 +4,20 @@ import { describe, expect, it, vi } from "vitest";
 
 import { onServiceEnquiry } from "@/lib/service-enquiry";
 
-import { ServiceIndex } from "./service-index";
+import { ServiceCards } from "./service-cards";
 
-const SERVICES = ["Healthcare Solutions", "Consulting & Advisory"] as const;
+const IMAGE = { src: "/photo.webp", width: 1152, height: 864 };
+const SERVICES = [
+  { name: "Healthcare Solutions", image: IMAGE, alt: "A vial" },
+  { name: "Consulting & Advisory", image: IMAGE, alt: "A desk" },
+];
 
-describe("ServiceIndex", () => {
+describe("ServiceCards", () => {
   it("links each service to the contact form with an accessible name", () => {
     render(
-      <ServiceIndex label="What we do" services={SERVICES} href="#form" actionLabel="Ask about" />,
+      <ServiceCards label="What we do" services={SERVICES} href="#form" actionLabel="Ask about" />,
     );
-    const link = screen.getByRole("link", { name: "Ask about Healthcare Solutions" });
+    const link = screen.getByRole("link", { name: /Ask about Healthcare Solutions/ });
     expect(link).toHaveAttribute("href", "#form");
   });
 
@@ -22,7 +26,7 @@ describe("ServiceIndex", () => {
     const handler = vi.fn();
     const stop = onServiceEnquiry(handler);
     render(
-      <ServiceIndex label="What we do" services={SERVICES} href="#form" actionLabel="Ask about" />,
+      <ServiceCards label="What we do" services={SERVICES} href="#form" actionLabel="Ask about" />,
     );
 
     await user.click(screen.getByRole("link", { name: /Consulting & Advisory/ }));

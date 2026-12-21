@@ -2,6 +2,7 @@
 
 export const ABOUT = {
   title: "About Meduk",
+  photoAlt: "Insulated cargo crates being loaded into an aircraft at dawn",
   statement:
     "Meduk Pharma, a proud member of Midline Investment LLC, is dedicated to advancing global healthcare through the development and distribution of innovative pharmaceutical products.",
   vision: {

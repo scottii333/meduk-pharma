@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/motion/reveal";
-import { ServiceIndex } from "@/components/sections/service-index";
+import { ServiceCards } from "@/components/sections/service-cards";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { SERVICES, SERVICES_SECTION } from "@/content/services";
 
-/** What we do: the title stays pinned on laptops while the four services scroll past as an index. */
+/** What we do: the title stays pinned on laptops while the four service photo cards scroll past. */
 export function ServicesSection() {
   return (
     <section id="services" aria-labelledby="services-title" className="bg-paper py-24 lg:py-32">
@@ -27,7 +27,7 @@ export function ServicesSection() {
               </ButtonLink>
             </div>
           </div>
-          <ServiceIndex
+          <ServiceCards
             label={SERVICES_SECTION.title}
             services={SERVICES}
             href="#contact-form"
