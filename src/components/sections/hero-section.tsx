@@ -1,44 +1,53 @@
-import { HeroOrbit } from "@/components/motion/hero-orbit";
-import { HeroArt } from "@/components/sections/hero-art";
+import Image from "next/image";
+
+import { HeroParallax } from "@/components/motion/hero-parallax";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
+import heroPhoto from "@/assets/images/hero.webp";
 import { HERO } from "@/content/home";
 
 /**
- * Deep forest screen: the plain headline at the bottom left, the drawn arch rising on the right. On
- * scroll HeroOrbit pins the hero and turns the rings; the copy, buttons and fact strip never animate.
+ * Full-screen photo on deep forest: the plain headline sits bottom left over the photo's empty side,
+ * the capsules on the right. HeroParallax drifts the photo on scroll; copy, buttons and facts never move.
  */
 export function HeroSection() {
   return (
     // Pulled up under the transparent sticky header (5rem).
     <section id="top" aria-labelledby="hero-title" className="-mt-20">
-      <HeroOrbit className="relative isolate h-svh min-h-144 overflow-hidden bg-forest-950 text-paper">
+      <HeroParallax className="relative isolate h-svh min-h-144 overflow-hidden bg-forest-950 text-paper">
+        <Image
+          data-photo
+          src={heroPhoto}
+          alt={HERO.photoAlt}
+          fill
+          preload
+          sizes="100vw"
+          className="-z-20 animate-photo-settle object-cover object-[78%_center] md:object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-forest-950 via-forest-950/55 to-forest-950/10 lg:bg-linear-to-r lg:from-forest-950/85 lg:via-forest-950/35 lg:to-transparent"
+        />
         <Container className="relative flex h-full flex-col pt-20">
-          {/* Phones: art above the copy. Laptops: copy bottom left, art on the right, standing on the fact strip's line. */}
-          <div className="flex min-h-0 flex-1 flex-col lg:flex-row lg:items-stretch lg:justify-between">
-            <div className="flex min-h-0 flex-1 justify-center py-5 lg:order-2 lg:w-[46%] lg:flex-none lg:items-end lg:justify-end lg:pt-6 lg:pb-0">
-              <HeroArt className="h-full max-w-full animate-art-rise" />
+          <div className="flex min-h-0 flex-1 flex-col justify-end">
+            <div className="flex max-w-3xl flex-col gap-4">
+              <h1 id="hero-title" className="font-display text-display tracking-tight">
+                {HERO.headline} <em>{HERO.headlineEmphasis}</em>
+              </h1>
+              <p className="text-base text-sage-200 lg:text-lg">
+                {HERO.location} {HERO.group}
+              </p>
             </div>
-            <div className="lg:order-1 lg:max-w-[52%] lg:self-end">
-              <div className="flex flex-col gap-4">
-                <h1 id="hero-title" className="font-display text-display tracking-tight">
-                  {HERO.headline} <em>{HERO.headlineEmphasis}</em>
-                </h1>
-                <p className="text-base text-sage-300 lg:text-lg">
-                  {HERO.location} {HERO.group}
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-3 pb-8 lg:mt-8 lg:pb-12">
-                <ButtonLink href="#contact" variant="signal">
-                  {HERO.contactCta}
-                </ButtonLink>
-                <ButtonLink href="#services" variant="ghost">
-                  {HERO.servicesCta}
-                </ButtonLink>
-              </div>
+            <div className="mt-6 flex flex-wrap gap-3 pb-8 lg:mt-8 lg:pb-12">
+              <ButtonLink href="#contact" variant="signal">
+                {HERO.contactCta}
+              </ButtonLink>
+              <ButtonLink href="#services" variant="ghost">
+                {HERO.servicesCta}
+              </ButtonLink>
             </div>
           </div>
-          <div className="relative hidden items-center gap-10 border-t border-sage-300/25 py-6 text-sm text-sage-300 md:flex">
+          <div className="relative hidden items-center gap-10 border-t border-sage-300/25 py-6 text-sm text-sage-200 md:flex">
             {HERO.facts.map((fact) => (
               <span key={fact}>{fact}</span>
             ))}
@@ -48,7 +57,7 @@ export function HeroSection() {
             </span>
           </div>
         </Container>
-      </HeroOrbit>
+      </HeroParallax>
     </section>
   );
 }

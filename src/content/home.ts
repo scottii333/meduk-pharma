@@ -14,4 +14,5 @@ export const HERO = {
   contactCta: "Contact us",
   servicesCta: "Our services",
   scroll: "Scroll",
+  photoAlt: "Green and white capsules beside a foil blister pack on a dark green surface",
 } as const;

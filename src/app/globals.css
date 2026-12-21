@@ -53,13 +53,12 @@
   /* One easing for every UI transition, so clicks, hovers and menus feel like one system. */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* The hero art rises into place on the first paint; CSS runs it, so it never waits for JS. */
-  --animate-art-rise: art-rise 1s var(--ease-smooth) both;
+  /* The hero photo settles from a slight zoom on the first paint; CSS runs it, so it never waits for JS. */
+  --animate-photo-settle: photo-settle 1.8s var(--ease-smooth) both;
 
-  @keyframes art-rise {
+  @keyframes photo-settle {
     from {
-      opacity: 0;
-      transform: translateY(28px);
+      transform: scale(1.08);
     }
   }
 }
@@ -91,6 +90,25 @@
 
   body {
     @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  /* Instrument Serif is condensed: balanced headings and a touch of word space keep it legible. */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .font-display {
+    word-spacing: 0.05em;
+  }
+
+  ::selection {
+    @apply bg-signal text-forest-950;
   }
 
   :focus-visible {
