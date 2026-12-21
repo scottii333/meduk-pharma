@@ -100,7 +100,7 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 
 - Meduk's own email, phone, WhatsApp number and UK street address. The form and footer use the group address `info@midline-investment.com` in the meantime and show the country only. No phone or WhatsApp button until a number is confirmed.
 - Logo source file (SVG). `src/components/ui/meduk-mark.tsx` and `src/app/icon.svg` are a stopgap mark. Replace them once the real logo arrives.
-- Real photography. The site uses drawn SVG art; add photographs only from Meduk's own library (no stock, no TriVX photos).
+- Real photography. The six images in `src/assets/images/` (hero, four services, about) are AI-generated with Google Flow (owner, 2026-12-21; sources in `docs/source/`). Replace them with Meduk's own photographs when available; no stock and no TriVX photos.
 - UK company details (registration, regulator numbers, licences). Add nothing until given.
 - The mission's wording "supply chain-empowering" in the profile (shown as "supply chain, empowering").
 
@@ -134,11 +134,11 @@ src/
     ui/                 Primitives with no business logic: button-link, container, meduk-mark
     layout/             site-header, header-shell, mobile-nav, site-footer
     sections/           Page sections: hero-section, services-section
-    motion/             "use client" GSAP wrappers: reveal, scrub-text, hero-orbit, side-scroll
+    motion/             "use client" GSAP wrappers: reveal, scrub-text, hero-parallax, side-scroll
   content/              Typed facts and copy: site.ts, services.ts, values.ts
   lib/                  Pure helpers: gsap.ts (plugin registration), seo/ (JSON-LD builders)
   hooks/                use-*.ts client hooks
-  assets/images/        Static-imported images (next/image), once real photography exists
+  assets/images/        Static-imported images (next/image): hero and service photos
 public/                 Files served as-is: llms.txt
 tests/e2e/              Playwright specs + routes.ts
 docs/source/            Client source files (gitignored)
@@ -162,7 +162,7 @@ docs/source/            Client source files (gitignored)
 | Booleans           | `is` / `has` / `should` prefix            | `isOpen`                                     |
 | Event handlers     | `handleX` inside, `onX` as props          | `onClose={handleClose}`                      |
 | URLs               | kebab-case slugs                          | `/about`, `/our-services`                    |
-| Images             | kebab-case, descriptive, AVIF or WebP     | `lab-microscope.avif`                        |
+| Images             | kebab-case, descriptive, WebP             | `lab-microscope.webp`                        |
 
 ## 8. Code rules
 
@@ -198,7 +198,7 @@ docs/source/            Client source files (gitignored)
 ## 11. UI/UX and copy
 
 - **No generic layouts (owner rule).** No template patterns: plain split hero, equal 3- or 4-card grid, icon-title-text rows, centred stock CTA band. Every section needs a deliberate, modern layout with GSAP-level motion in the spirit of Awwwards and GSAP showcase sites: masked text reveals, scrubbed media, pinned or horizontal sections, editorial indexes, oversized type.
-- **Concept: the modern apothecary.** Warm paper, deep forest green, one lime signal colour, serif headlines, and drawn arch-and-orbit art instead of stock photos. Calm, clinical and trustworthy; generous whitespace; strong type hierarchy.
+- **Concept: the modern apothecary.** Warm paper, deep forest green, one lime signal colour, serif headlines, and realistic photography cropped into arches instead of stock photos. Calm, clinical and trustworthy; generous whitespace; strong type hierarchy.
 - No emoji as icons. Inline SVG icons with `aria-hidden="true"`. No dead CTAs and no `href="#"`.
 - Every interactive element has hover, `focus-visible`, active and disabled states.
 - **Header and hero (owner rule).** The header is sticky, full width and square (no pill, no rounding), transparent over the hero and solid paper once the hero has scrolled away (`header-shell.tsx`): mark left, links and a "Contact us" pill right. The menu button is three lines of different lengths that morph into an X. The homepage hero fills the screen (`h-svh`). The copy, buttons and fact strip never animate.
@@ -226,7 +226,7 @@ docs/source/            Client source files (gitignored)
 
 - Performance ≥ 95. Accessibility, Best Practices and SEO = 100.
 - LCP < 2.0s, CLS < 0.05, TBT < 200ms, INP < 200ms. First-load JS per route < 150 KB gzip.
-- Images: `next/image`, static imports from `src/assets/images/`, AVIF/WebP. Only the LCP image gets `preload`. The hero is drawn SVG, so it adds no image request.
+- Images: `next/image`, static imports from `src/assets/images/`, WebP (Turbopack cannot read AVIF; `next/image` serves AVIF/WebP at request time). Only the LCP image, the hero photo, gets `preload`.
 - Fonts: `next/font` only, Instrument Serif and Geist only.
 - No client-side fetching for static content. Third-party scripts through `next/script` with `lazyOnload`. `next/dynamic` for heavy client pieces below the fold.
 
