@@ -1,14 +1,39 @@
 import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
+import { cn } from "@/lib/cn";
 import { VALUES, VALUES_SECTION } from "@/content/values";
 
-/** Our values: the six words set large, one after another, on a sheet that overlaps the dark section above. */
+// The hidden copy only exists for the loop; reduced motion shows one run that wraps.
+function ValueRun({ isHidden = false }: { isHidden?: boolean }) {
+  return (
+    <ul
+      aria-label={isHidden ? undefined : VALUES_SECTION.title}
+      aria-hidden={isHidden || undefined}
+      className={cn(
+        "flex shrink-0 items-center motion-reduce:shrink motion-reduce:flex-wrap",
+        isHidden && "motion-reduce:hidden",
+      )}
+    >
+      {VALUES.map((value) => (
+        <li key={value} className="flex items-center">
+          <span className="px-8 font-display text-display whitespace-nowrap lg:px-12">{value}</span>
+          <span aria-hidden="true" className="size-3 rounded-full bg-signal lg:size-4" />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * Our values. Signature move: the six words run across a dark full-width band like a ticker; the copy
+ * repeats once so the loop never shows a gap. Reduced motion stops it and wraps the words.
+ */
 export function ValuesSection() {
   return (
     <section
       id="values"
       aria-labelledby="values-title"
-      className="relative -mt-10 rounded-t-sheet bg-paper py-24 lg:py-32"
+      className="relative -mt-10 rounded-t-sheet bg-paper pt-24 pb-24 lg:pt-32 lg:pb-32"
     >
       <Reveal>
         <Container>
@@ -19,19 +44,14 @@ export function ValuesSection() {
           >
             {VALUES_SECTION.title}
           </h2>
-          <ul className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 lg:mt-14 lg:gap-x-12 lg:gap-y-5">
-            {VALUES.map((value) => (
-              <li key={value} data-reveal className="flex items-center gap-4 lg:gap-6">
-                <span
-                  aria-hidden="true"
-                  className="size-2.5 shrink-0 rounded-full bg-forest-700 lg:size-3.5"
-                />
-                <span className="font-display text-row">{value}</span>
-              </li>
-            ))}
-          </ul>
         </Container>
       </Reveal>
+      <div className="group/band mt-12 overflow-hidden bg-forest-900 py-8 text-paper lg:mt-16 lg:py-12">
+        <div className="flex w-max animate-marquee group-hover/band:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
+          <ValueRun />
+          <ValueRun isHidden />
+        </div>
+      </div>
     </section>
   );
 }
