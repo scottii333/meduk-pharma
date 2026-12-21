@@ -8,8 +8,8 @@ import { ServiceCards } from "./service-cards";
 
 const IMAGE = { src: "/photo.webp", width: 1152, height: 864 };
 const SERVICES = [
-  { name: "Healthcare Solutions", image: IMAGE, alt: "A vial" },
-  { name: "Consulting & Advisory", image: IMAGE, alt: "A desk" },
+  { name: "Healthcare Solutions", media: { image: IMAGE, alt: "A vial" } },
+  { name: "Consulting & Advisory", media: { image: IMAGE, alt: "A desk" } },
 ];
 
 describe("ServiceCards", () => {

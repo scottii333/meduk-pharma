@@ -1,9 +1,6 @@
-// The four services named in the company profile, each with its photo.
+// The four services named in the company profile, each with its media.
 
-import consulting from "@/assets/images/service-consulting.webp";
-import distribution from "@/assets/images/service-distribution.webp";
-import healthcare from "@/assets/images/service-healthcare.webp";
-import partnerships from "@/assets/images/service-partnerships.webp";
+import { MEDIA } from "@/content/media";
 
 export const SERVICES_SECTION = {
   title: "What we do",
@@ -14,24 +11,8 @@ export const SERVICES_SECTION = {
 } as const;
 
 export const SERVICES = [
-  {
-    name: "Pharmaceutical Distribution",
-    image: distribution,
-    alt: "Pallet jack in an aisle of a pharmaceutical warehouse with tall racking",
-  },
-  {
-    name: "Healthcare Solutions",
-    image: healthcare,
-    alt: "Gloved hands holding a glass vial and a pipette in a laboratory",
-  },
-  {
-    name: "Strategic Partnerships",
-    image: partnerships,
-    alt: "Two business professionals shaking hands across a table",
-  },
-  {
-    name: "Consulting & Advisory",
-    image: consulting,
-    alt: "Overhead view of a desk with a notebook, pen, tablet, coffee and a plant",
-  },
+  { name: "Pharmaceutical Distribution", media: MEDIA.distribution },
+  { name: "Healthcare Solutions", media: MEDIA.healthcare },
+  { name: "Strategic Partnerships", media: MEDIA.partnerships },
+  { name: "Consulting & Advisory", media: MEDIA.consulting },
 ] as const;

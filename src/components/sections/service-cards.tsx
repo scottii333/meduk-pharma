@@ -1,52 +1,47 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import Image, { type StaticImageData } from "next/image";
 
+import { MediaFrame } from "@/components/ui/media-frame";
+import type { Media } from "@/content/media";
 import { cn } from "@/lib/cn";
 import { requestServiceEnquiry } from "@/lib/service-enquiry";
 
-type Service = {
+export type ServiceItem = {
   name: string;
-  image: StaticImageData;
-  alt: string;
+  media: Media;
 };
 
 type ServiceCardsProps = {
   label: string;
-  services: readonly Service[];
+  services: readonly ServiceItem[];
   href: string;
   actionLabel: string;
   className?: string;
 };
 
-/**
- * Photo cards with an arch crop. Phones swipe them sideways with scroll snap; from tablet they sit in
- * two columns, the second dropped for a staggered rhythm. Each card sends its service to the contact form.
- */
+/** Phones and tablets: arch-cropped photo cards that swipe sideways with scroll snap. */
 export function ServiceCards({ label, services, href, actionLabel, className }: ServiceCardsProps) {
   return (
     <ul
       aria-label={label}
       className={cn(
-        "relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:overflow-visible md:px-0 md:pb-16 md:[&>li:nth-child(even)]:translate-y-16",
+        "relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6",
         className,
       )}
     >
-      {services.map(({ name, image, alt }, index) => (
-        <li key={name} data-reveal className="w-[78%] shrink-0 snap-start md:w-auto">
+      {services.map(({ name, media }, index) => (
+        <li key={name} data-reveal className="w-[78%] shrink-0 snap-start sm:w-[44%]">
           <a
             href={href}
             onClick={() => requestServiceEnquiry(name)}
             className="group/card flex flex-col gap-4"
           >
             <span className="relative block aspect-4/5 overflow-hidden rounded-t-full bg-sage-200">
-              <Image
-                src={image}
-                alt={alt}
-                fill
-                sizes="(min-width: 1280px) 22rem, (min-width: 768px) 44vw, 78vw"
-                className="object-cover transition-transform duration-700 ease-smooth group-hover/card:scale-105 group-focus-visible/card:scale-105"
+              <MediaFrame
+                media={media}
+                sizes="(min-width: 640px) 44vw, 78vw"
+                className="transition-transform duration-700 ease-smooth group-focus-visible/card:scale-105 group-active/card:scale-105"
               />
             </span>
             <span className="flex items-center gap-4">
@@ -61,7 +56,7 @@ export function ServiceCards({ label, services, href, actionLabel, className }: 
               </span>
               <span
                 aria-hidden="true"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/30 transition-[background-color,color,border-color,rotate] duration-500 ease-smooth group-hover/card:-rotate-45 group-hover/card:border-forest-950 group-hover/card:bg-forest-950 group-hover/card:text-signal group-focus-visible/card:-rotate-45 group-focus-visible/card:border-forest-950 group-focus-visible/card:bg-forest-950 group-focus-visible/card:text-signal"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/30"
               >
                 <ArrowRight className="size-5" />
               </span>
