@@ -4,15 +4,15 @@ import { Reveal } from "@/components/motion/reveal";
 import { Container } from "@/components/ui/container";
 import { MedukMark } from "@/components/ui/meduk-mark";
 import { CONTACT, GROUP, NAV_LINKS, SITE } from "@/content/site";
-import { currentYear } from "@/lib/year";
 
 const HEADING = "text-sm font-semibold tracking-widest text-sage-300 uppercase";
 const LINK =
   "inline-flex min-h-11 items-center font-medium underline-offset-5 transition-colors duration-300 ease-smooth hover:text-signal hover:underline";
 
 /** Dark footer: brand, menu, contact and group columns, ending on a giant wordmark cut by the page edge. */
-export async function SiteFooter() {
-  const year = await currentYear();
+export function SiteFooter() {
+  // Read at build time: the site is exported as static HTML, so the year updates on each rebuild.
+  const year = new Date().getFullYear();
 
   return (
     <footer className="overflow-hidden bg-forest-950 pt-4 text-paper">
@@ -79,9 +79,9 @@ export async function SiteFooter() {
         >
           <text
             x="380"
-            y="226"
+            y="204"
             textAnchor="middle"
-            fontSize="300"
+            fontSize="232"
             className="fill-forest-900 font-display"
           >
             {SITE.shortName}

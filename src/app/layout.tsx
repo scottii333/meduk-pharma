@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Geist, Newsreader } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -7,12 +7,13 @@ import { SITE } from "@/content/site";
 
 import "./globals.css";
 
-const display = Instrument_Serif({
+// Variable with an optical-size axis: the serif turns sturdier at small sizes and finer at display sizes.
+const display = Newsreader({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-instrument-serif",
+  variable: "--font-newsreader",
 });
 
 const sans = Geist({

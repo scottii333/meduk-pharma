@@ -31,7 +31,7 @@ export function HeroSection() {
         <Container className="relative flex h-full flex-col pt-20">
           <div className="flex min-h-0 flex-1 flex-col justify-end">
             <div className="flex max-w-3xl flex-col gap-4">
-              <h1 id="hero-title" className="font-display text-display tracking-tight">
+              <h1 id="hero-title" className="font-display text-display tracking-display">
                 {HERO.headline} <em>{HERO.headlineEmphasis}</em>
               </h1>
               <p className="text-base text-sage-200 lg:text-lg">

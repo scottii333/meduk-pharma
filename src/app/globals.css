@@ -31,14 +31,15 @@
   /* Form errors: 6.5:1 on paper. */
   --color-danger: #b42318;
 
-  --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  /* Fluid from 320px to 1440px, capped at the laptop scale (AGENTS.md §9): 40→64, 28→44, 24→40, 26→44px. */
-  --text-display: clamp(2.5rem, 1.9rem + 2.4vw, 4rem);
-  --text-display--line-height: 1.02;
-  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
-  --text-title--line-height: 1.05;
+  /* Fluid from 320px to 1440px, capped at the laptop scale (AGENTS.md §9): 36→56, 28→40, 24→40, 26→44px. */
+  --text-display: clamp(2.25rem, 1.7rem + 2.3vw, 3.5rem);
+  --text-display--line-height: 1.04;
+  --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --tracking-display: -0.015em;
   /* The scrubbed statement never drops below 24px: its faded words rely on the 3:1 large-text contrast. */
   --text-statement: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
   --text-statement--line-height: 1.2;
@@ -92,7 +93,7 @@
     @apply bg-paper font-sans text-ink antialiased;
   }
 
-  /* Instrument Serif is condensed: balanced headings and a touch of word space keep it legible. */
+  /* Balanced headings and quietly wrapped paragraphs. */
   h1,
   h2,
   h3 {
@@ -101,10 +102,6 @@
 
   p {
     text-wrap: pretty;
-  }
-
-  .font-display {
-    word-spacing: 0.05em;
   }
 
   ::selection {

@@ -15,7 +15,7 @@ export function ValuesSection() {
           <h2
             id="values-title"
             data-reveal="mask"
-            className="font-display text-title tracking-tight"
+            className="font-display text-title tracking-display"
           >
             {VALUES_SECTION.title}
           </h2>
@@ -26,7 +26,7 @@ export function ValuesSection() {
                   aria-hidden="true"
                   className="size-2.5 shrink-0 rounded-full bg-forest-700 lg:size-3.5"
                 />
-                <span className="font-display text-display">{value}</span>
+                <span className="font-display text-row">{value}</span>
               </li>
             ))}
           </ul>

@@ -22,7 +22,11 @@ export function WhySection() {
     >
       <Reveal>
         <Container>
-          <h2 id="why-title" data-reveal="mask" className="font-display text-title tracking-tight">
+          <h2
+            id="why-title"
+            data-reveal="mask"
+            className="font-display text-title tracking-display"
+          >
             {WHY.title}
           </h2>
         </Container>
@@ -41,7 +45,7 @@ export function WhySection() {
                   0{index + 1}
                 </span>
                 <div className="flex flex-col items-start gap-5 lg:max-w-md lg:items-end lg:text-right">
-                  <h3 className="font-display text-title tracking-tight">{reason.title}</h3>
+                  <h3 className="font-display text-title tracking-display">{reason.title}</h3>
                   <p className="rounded-full border border-current/40 px-4 py-2 text-sm font-medium">
                     {reason.fact}
                   </p>

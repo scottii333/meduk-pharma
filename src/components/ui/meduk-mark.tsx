@@ -23,7 +23,7 @@ export function MedukMark({ className, discClassName = "fill-signal" }: MedukMar
         <circle cx="16" cy="18" r="5.5" className={discClassName} />
       </svg>
       <span className="flex flex-col leading-none">
-        <span className="font-display text-[1.7rem] tracking-tight">{SITE.shortName}</span>{" "}
+        <span className="font-display text-[1.7rem] tracking-display">{SITE.shortName}</span>{" "}
         <span className="mt-1 text-[0.6875rem] font-medium tracking-[0.3em] uppercase">
           {SUFFIX}
         </span>

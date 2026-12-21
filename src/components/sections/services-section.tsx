@@ -14,7 +14,7 @@ export function ServicesSection() {
             <h2
               id="services-title"
               data-reveal="mask"
-              className="font-display text-title tracking-tight"
+              className="font-display text-title tracking-display"
             >
               {SERVICES_SECTION.title}
             </h2>

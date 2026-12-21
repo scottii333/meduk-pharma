@@ -23,7 +23,7 @@ export function ContactSection() {
               <h2
                 id="contact-title"
                 data-reveal="mask"
-                className="font-display text-title tracking-tight"
+                className="font-display text-title tracking-display"
               >
                 {CONTACT_SECTION.title}
               </h2>

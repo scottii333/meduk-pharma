@@ -18,7 +18,7 @@ export function AboutSection() {
             <h2
               id="about-title"
               data-reveal="mask"
-              className="font-display text-title tracking-tight"
+              className="font-display text-title tracking-display"
             >
               {ABOUT.title}
             </h2>
