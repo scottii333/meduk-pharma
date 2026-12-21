@@ -3,6 +3,7 @@ import { ImageResponse } from "next/og";
 import { HERO } from "@/content/home";
 import { GROUP, SITE } from "@/content/site";
 
+export const dynamic = "force-static";
 export const alt = `${SITE.name}: ${HERO.headline} ${HERO.headlineEmphasis} A UK-based member of ${GROUP.name}.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
