@@ -108,7 +108,7 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 
 | Concern   | Choice                                                                                      |
 | --------- | ------------------------------------------------------------------------------------------- |
-| Framework | Next.js 16.4 App Router, static export (`output: "export"`), `src/` directory               |
+| Framework | Next.js 16.4 App Router, `cacheComponents` and `partialPrefetching` on, `src/` directory    |
 | UI        | React 19.3, TypeScript strict with `noUncheckedIndexedAccess`                               |
 | Styling   | Tailwind CSS v4, CSS-first: tokens in `@theme` in `src/app/globals.css`, no config file     |
 | Motion    | `gsap` + `@gsap/react`, registered once in `src/lib/gsap.ts` (see §12)                      |
@@ -147,7 +147,7 @@ docs/source/            Client source files (gitignored)
 - **Server Components by default.** Add `"use client"` only to the smallest interactive leaf (motion wrappers, mobile nav, forms). Never on a page or section.
 - Pages stay thin: a page composes sections, a section composes `ui/` primitives, data comes from `content/`.
 - Import with the `@/` alias (`@/*` → `src/*`). No barrel `index.ts` files.
-- **Static export, no server (owner rule).** The site is hosted on cPanel as plain files, so everything must render at build time: no cookies, headers, rewrites, redirects, Server Actions or default image loader. `cacheComponents` is off because it rejects the `dynamic = "force-static"` that metadata route handlers need under `output: "export"`. Each of `robots.ts`, `sitemap.ts`, `manifest.ts`, `icon`, `apple-icon` and `opengraph-image` exports `dynamic = "force-static"`.
+- Under Cache Components, wrap dynamic data in `<Suspense>` and keep the static shell large. Never call `new Date()` outside a `"use cache"` function.
 
 ## 7. Naming
 
@@ -226,7 +226,7 @@ docs/source/            Client source files (gitignored)
 
 - Performance ≥ 95. Accessibility, Best Practices and SEO = 100.
 - LCP < 2.0s, CLS < 0.05, TBT < 200ms, INP < 200ms. First-load JS per route < 150 KB gzip.
-- Images: `next/image` with `images.unoptimized` (a static export has no image server), static imports from `src/assets/images/`, already resized and compressed WebP (Turbopack cannot read AVIF). Only the LCP image, the hero photo, gets `preload`.
+- Images: `next/image`, static imports from `src/assets/images/`, WebP (Turbopack cannot read AVIF; `next/image` serves AVIF/WebP at request time). Only the LCP image, the hero photo, gets `preload`.
 - Fonts: `next/font` only, Newsreader and Geist only.
 - No client-side fetching for static content. Third-party scripts through `next/script` with `lazyOnload`. `next/dynamic` for heavy client pieces below the fold.
 

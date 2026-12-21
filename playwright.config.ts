@@ -37,7 +37,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run build && npm run start -- -l ${PORT}`,
+    command: `npm run build && npm run start -- -p ${PORT}`,
     url: BASE_URL,
     reuseExistingServer: !isCI,
     timeout: 180_000,

@@ -53,6 +53,3 @@ next-env.d.ts
 
 # heavy skill (41 MB of assets); restore with `npx skills install`
 /.claude/skills/design-taste-frontend/
-
-# cPanel upload bundle
-/meduk-pharma-site.zip
