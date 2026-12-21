@@ -79,9 +79,9 @@ export async function SiteFooter() {
         >
           <text
             x="380"
-            y="204"
+            y="200"
             textAnchor="middle"
-            fontSize="232"
+            fontSize="220"
             className="fill-forest-900 font-display"
           >
             {SITE.shortName}
