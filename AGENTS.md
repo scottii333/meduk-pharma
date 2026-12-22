@@ -89,6 +89,7 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 
 **Confirmed:**
 
+- Email: info@medukpharma.com (owner, 2026-12-22).
 - Name: Meduk Pharma (short: Meduk). Member of Midline Investment LLC. Based in the United Kingdom.
 - Tagline: "Pharmaceutical Innovation for a Healthier World".
 - Services: Pharmaceutical Distribution, Healthcare Solutions, Strategic Partnerships, Consulting & Advisory.
@@ -98,7 +99,7 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 
 **Unconfirmed:** mark with `// TODO(confirm): …` and do not publish until the owner confirms.
 
-- Meduk's own email, phone, WhatsApp number and UK street address. The form and footer use the group address `info@midline-investment.com` in the meantime and show the country only. No phone or WhatsApp button until a number is confirmed.
+- Meduk's phone, WhatsApp number and UK street address. The footer and contact section show the country only. No phone or WhatsApp button until a number is confirmed.
 - Logo source file (SVG). `src/components/ui/meduk-mark.tsx` and `src/app/icon.svg` are a stopgap mark. Replace them once the real logo arrives.
 - Real photography. The six images in `src/assets/images/` (hero, four services, about) are AI-generated with Google Flow (owner, 2026-12-21; sources in `docs/source/`). Replace them with Meduk's own photographs when available; no stock and no TriVX photos.
 - UK company details (registration, regulator numbers, licences). Add nothing until given.

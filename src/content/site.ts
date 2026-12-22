@@ -17,10 +17,10 @@ export const SITE = {
   locale: "en_GB",
 } as const;
 
-// TODO(confirm): Meduk's own email, phone and street address. Until then the form writes to the
-// group's address, and the page shows the country only. Add a phone row once a number is confirmed.
+// TODO(confirm): Meduk's phone and street address. The page shows the country only until then.
+// Add a phone row once a number is confirmed.
 export const CONTACT = {
-  email: "info@midline-investment.com",
+  email: "info@medukpharma.com",
   country: "United Kingdom",
   countryCode: "GB",
 } as const;
