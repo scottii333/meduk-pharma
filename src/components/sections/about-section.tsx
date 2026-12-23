@@ -5,12 +5,12 @@ import { MediaFrame } from "@/components/ui/media-frame";
 import { ABOUT } from "@/content/about";
 import { MEDIA } from "@/content/media";
 
-const LABEL = "text-sm font-semibold tracking-widest text-forest-700 uppercase";
+const LABEL = "text-sm font-semibold tracking-widest text-blue-700 uppercase";
 
-/** About: the profile's opening sentence fills in word by word on scroll, then vision and mission. */
+/** About. Type A: the profile's opening sentence fills in word by word on scroll, then vision and mission. */
 export function AboutSection() {
   return (
-    <section id="about" aria-labelledby="about-title" className="bg-sage-100 py-24 lg:py-32">
+    <section id="about" aria-labelledby="about-title" className="bg-sky-100 py-24 lg:py-32">
       <Reveal>
         <Container className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col gap-8 lg:sticky lg:top-28 lg:col-span-4 lg:self-start">
@@ -23,7 +23,7 @@ export function AboutSection() {
             </h2>
             <div
               data-reveal
-              className="relative aspect-4/5 w-full max-w-xs overflow-hidden rounded-t-full bg-sage-200 lg:max-w-none"
+              className="relative aspect-4/5 w-full max-w-xs overflow-hidden rounded-b-full bg-sky-200 lg:max-w-none"
             >
               <MediaFrame media={MEDIA.about} sizes="(min-width: 1024px) 24rem, 20rem" />
             </div>
