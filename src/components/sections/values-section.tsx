@@ -4,7 +4,13 @@ import { cn } from "@/lib/cn";
 import { VALUES, VALUES_SECTION } from "@/content/values";
 
 // The hidden copy only exists for the loop; reduced motion shows one run that wraps.
-function ValueRun({ isHidden = false }: { isHidden?: boolean }) {
+function ValueRun({
+  isHidden = false,
+  isMuted = false,
+}: {
+  isHidden?: boolean;
+  isMuted?: boolean;
+}) {
   return (
     <ul
       aria-label={isHidden ? undefined : VALUES_SECTION.title}
@@ -12,6 +18,7 @@ function ValueRun({ isHidden = false }: { isHidden?: boolean }) {
       className={cn(
         "flex shrink-0 items-center motion-reduce:mx-auto motion-reduce:w-full motion-reduce:max-w-site motion-reduce:shrink motion-reduce:flex-wrap motion-reduce:gap-x-8 motion-reduce:gap-y-1 motion-reduce:px-4 motion-reduce:sm:px-6 motion-reduce:lg:px-8",
         isHidden && "motion-reduce:hidden",
+        isMuted && "text-sky-300/55",
       )}
     >
       {VALUES.map((value) => (
@@ -55,6 +62,14 @@ export function ValuesSection() {
         <div className="flex w-max animate-marquee group-hover/band:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
           <ValueRun />
           <ValueRun isHidden />
+        </div>
+        {/* A quieter second line runs the other way; it is decoration only, so it is hidden from readers. */}
+        <div
+          aria-hidden="true"
+          className="mt-4 flex w-max animate-marquee-reverse group-hover/band:[animation-play-state:paused] motion-reduce:hidden lg:mt-6"
+        >
+          <ValueRun isHidden isMuted />
+          <ValueRun isHidden isMuted />
         </div>
       </div>
     </section>
