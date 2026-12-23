@@ -1,12 +1,9 @@
-import Link from "next/link";
-
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { LogoLockup } from "@/components/ui/logo";
-import { SITE } from "@/content/site";
 
 import { HeaderNav } from "./header-nav";
 import { MobileNav } from "./mobile-nav";
+import { SiteLogo } from "./site-logo";
 
 /**
  * Type A header: a square, full-width white bar, so the full-colour logo always sits on the light
@@ -16,13 +13,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-surface text-ink">
       <Container className="flex h-20 items-center gap-6">
-        <Link
-          href="/"
-          aria-label={`${SITE.name} home`}
-          className="mr-auto inline-flex min-h-11 shrink-0 items-center"
-        >
-          <LogoLockup />
-        </Link>
+        <SiteLogo />
         <HeaderNav />
         <ButtonLink
           href="/#contact"
