@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { VelocityTicker } from "@/components/motion/velocity-ticker";
 import { Container } from "@/components/ui/container";
 import { cn } from "@/lib/cn";
 import { VALUES, VALUES_SECTION } from "@/content/values";
@@ -22,8 +23,8 @@ function ValueRun({
       )}
     >
       {VALUES.map((value) => (
-        <li key={value} className="flex items-center">
-          <span className="px-8 font-display text-display whitespace-nowrap motion-reduce:px-0 lg:px-12 motion-reduce:lg:px-0">
+        <li key={value} className="flex min-w-0 items-center">
+          <span className="px-8 font-display text-display whitespace-nowrap motion-reduce:px-0 motion-reduce:whitespace-normal lg:px-12 motion-reduce:lg:px-0">
             {value}
           </span>
           <span
@@ -58,7 +59,7 @@ export function ValuesSection() {
           </h2>
         </Container>
       </Reveal>
-      <div className="on-dark group/band mt-12 overflow-hidden bg-brand py-8 text-surface lg:mt-16 lg:py-12">
+      <VelocityTicker className="on-dark group/band mt-12 overflow-hidden bg-brand py-8 text-surface lg:mt-16 lg:py-12">
         <div className="flex w-max animate-marquee group-hover/band:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
           <ValueRun />
           <ValueRun isHidden />
@@ -71,7 +72,7 @@ export function ValuesSection() {
           <ValueRun isHidden isMuted />
           <ValueRun isHidden isMuted />
         </div>
-      </div>
+      </VelocityTicker>
     </section>
   );
 }
