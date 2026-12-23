@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { SheetExpand } from "@/components/motion/sheet-expand";
 import { WhyList } from "@/components/sections/why-list";
 import { Container } from "@/components/ui/container";
 import { WHY } from "@/content/why";
@@ -11,8 +12,9 @@ export function WhySection() {
       aria-labelledby="why-title"
       className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand pt-24 pb-12 text-surface lg:pt-32 lg:pb-24"
     >
+      <SheetExpand />
       <Container className="flex flex-col gap-12 lg:gap-16">
-        <Reveal>
+        <Reveal className="flex flex-col gap-12 lg:gap-16">
           <h2
             id="why-title"
             data-reveal="mask"
@@ -20,8 +22,8 @@ export function WhySection() {
           >
             {WHY.title}
           </h2>
+          <WhyList reasons={WHY.reasons} />
         </Reveal>
-        <WhyList reasons={WHY.reasons} />
       </Container>
     </section>
   );

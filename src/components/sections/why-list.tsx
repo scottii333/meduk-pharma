@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { MediaStack } from "@/components/sections/media-stack";
 import { MediaFrame } from "@/components/ui/media-frame";
 import type { Media } from "@/content/media";
 import { cn } from "@/lib/cn";
@@ -40,17 +41,7 @@ export function WhyList({ reasons }: WhyListProps) {
     <div className="grid lg:grid-cols-12 lg:gap-16">
       <div aria-hidden="true" className="relative hidden lg:col-span-5 lg:block">
         <div className="sticky top-32 aspect-4/5 max-w-md overflow-hidden bg-navy-950 slice-tr">
-          {reasons.map((reason, index) => (
-            <div
-              key={reason.title}
-              className={cn(
-                "absolute inset-0 transition-[opacity,scale] duration-700 ease-smooth",
-                index === active ? "scale-100 opacity-100" : "scale-105 opacity-0",
-              )}
-            >
-              <MediaFrame media={reason.media} sizes="28rem" />
-            </div>
-          ))}
+          <MediaStack items={reasons.map((item) => item.media)} active={active} sizes="28rem" />
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-linear-to-t from-navy-950/85 to-transparent p-6 pt-24">
             <span className="font-display text-7xl leading-none">0{active + 1}</span>
             <span className="text-sm font-semibold tracking-widest text-sky-100">
@@ -59,7 +50,7 @@ export function WhyList({ reasons }: WhyListProps) {
           </div>
         </div>
       </div>
-      <ol className="lg:col-span-7">
+      <ol className="md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-6 lg:col-span-7">
         {reasons.map((reason, index) => (
           <li
             key={reason.title}
@@ -67,11 +58,21 @@ export function WhyList({ reasons }: WhyListProps) {
               rows.current[index] = node;
             }}
             className={cn(
-              "flex flex-col justify-center gap-4 border-t border-sky-300/25 py-10 transition-opacity duration-700 ease-smooth lg:min-h-[44svh] lg:py-0",
+              "relative flex flex-col gap-4 border-t border-sky-300/25 py-10 transition-opacity duration-700 ease-smooth lg:min-h-[44svh] lg:justify-center lg:py-0",
               index !== active && "lg:opacity-40",
             )}
           >
-            <div className="relative aspect-16/10 overflow-hidden bg-navy-950 slice-tr lg:hidden">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "absolute -top-px left-0 h-0.5 w-full origin-left bg-signal transition-[scale] duration-900 ease-smooth",
+                index <= active ? "scale-x-100" : "scale-x-0",
+              )}
+            />
+            <div
+              data-reveal="image"
+              className="relative aspect-16/10 overflow-hidden bg-navy-950 slice-tr lg:hidden"
+            >
               <MediaFrame media={reason.media} sizes="(min-width: 640px) 40rem, 100vw" />
             </div>
             <span aria-hidden="true" className="font-display text-5xl text-signal lg:hidden">
