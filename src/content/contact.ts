@@ -29,8 +29,11 @@ export const CONTACT_FORM = {
   },
   whatsapp: { label: "On WhatsApp?", yes: "Yes", no: "No" },
   submit: "Send request",
-  sending: "Opening your email app…",
-  hint: "Your email app opens with your request ready to send.",
+  errorDialog: {
+    title: "Request not sent",
+    line: "Please email us instead.",
+    close: "Close",
+  },
   errors: {
     name: "Enter your name.",
     email: "Enter an email address like name@company.com.",

@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 
 import { CONTACT_FORM } from "@/content/contact";
 import { CONTACT } from "@/content/site";
@@ -9,10 +9,6 @@ import { requestServiceEnquiry } from "@/lib/service-enquiry";
 import { ContactForm } from "./contact-form";
 
 const INTERESTS = ["Healthcare Solutions", CONTACT_FORM.otherInterest];
-
-afterEach(() => {
-  vi.restoreAllMocks();
-});
 
 const field = (label: string) => screen.getByLabelText(new RegExp(`^${label}`));
 
@@ -26,7 +22,6 @@ async function fillValidForm(user: ReturnType<typeof userEvent.setup>) {
 describe("ContactForm", () => {
   it("shows an error for every empty required field and focuses the first", async () => {
     const user = userEvent.setup();
-    const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<ContactForm interests={INTERESTS} />);
 
     await user.click(screen.getByRole("button", { name: CONTACT_FORM.submit }));
@@ -36,7 +31,7 @@ describe("ContactForm", () => {
     expect(screen.getByText(CONTACT_FORM.errors.interest)).toBeInTheDocument();
     expect(screen.getByText(CONTACT_FORM.errors.message)).toBeInTheDocument();
     expect(field(CONTACT_FORM.fields.name.label)).toHaveFocus();
-    expect(open).not.toHaveBeenCalled();
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
   });
 
   it("rejects an email address without a domain", async () => {
@@ -65,20 +60,21 @@ describe("ContactForm", () => {
     expect(phone).toHaveAccessibleDescription(CONTACT_FORM.errors.phone);
   });
 
-  it("opens the email app with the request and says so", async () => {
+  it("says a valid request was not sent, gives the address and keeps what was typed", async () => {
     const user = userEvent.setup();
-    const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<ContactForm interests={INTERESTS} />);
     await fillValidForm(user);
 
     await user.click(screen.getByRole("button", { name: CONTACT_FORM.submit }));
 
-    const link = decodeURIComponent(String(open.mock.calls[0]?.[0]));
-    expect(link).toContain(`mailto:${CONTACT.email}`);
-    expect(link).toContain("Healthcare Solutions");
-    expect(open.mock.calls[0]?.[1]).toBe("_self");
-    expect(screen.getByText(CONTACT_FORM.sending)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: CONTACT_FORM.submit })).toBeDisabled();
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveAccessibleName(CONTACT_FORM.errorDialog.title);
+    expect(screen.getByRole("link", { name: CONTACT.email })).toHaveAttribute(
+      "href",
+      `mailto:${CONTACT.email}`,
+    );
+    await user.click(screen.getByRole("button", { name: CONTACT_FORM.errorDialog.close }));
+    expect(field(CONTACT_FORM.fields.name.label)).toHaveValue("Sam Reid");
   });
 
   it("chooses the interest when a service is picked in What we do", () => {

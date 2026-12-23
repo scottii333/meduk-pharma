@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 
+import { EnquiryErrorDialog } from "@/components/sections/enquiry-error-dialog";
 import { InterestField } from "@/components/sections/interest-field";
 import { WhatsappToggle } from "@/components/sections/whatsapp-toggle";
 import { buttonClass, ButtonArrow } from "@/components/ui/button-link";
@@ -10,22 +11,17 @@ import { Input, Textarea } from "@/components/ui/input";
 import { PhoneField } from "@/components/ui/phone-field";
 import { CONTACT_FORM } from "@/content/contact";
 import { DEFAULT_COUNTRY, isCountryCode, type CountryCode } from "@/content/countries";
-import { CONTACT } from "@/content/site";
 import { useEnquiryErrors } from "@/hooks/use-enquiry-errors";
-import { buildMailto } from "@/lib/contact-links";
-import { formatPhone, readValues, type EnquiryField } from "@/lib/enquiry-validation";
+import type { EnquiryField } from "@/lib/enquiry-validation";
 import { onServiceEnquiry } from "@/lib/service-enquiry";
 
-// After this long the button works again, in case the visitor closed their email app.
-const SENDING_RESET_MS = 4000;
-
 /**
- * Request form with no server: every field is checked as you go, then the visitor's email app
- * opens with the request written out.
+ * Request form with every field checked as you go. No mail service is connected yet, so a valid
+ * request ends in a dialog that gives the address and keeps what was typed.
  */
 export function ContactForm({ interests }: { interests: readonly string[] }) {
   const { hasError, check, checkAll, clear } = useEnquiryErrors();
-  const [isSending, setIsSending] = useState(false);
+  const [isNotSent, setIsNotSent] = useState(false);
   // Choices are held here, not in the DOM, so the custom dropdowns and the switch keep their value.
   const [interest, setInterest] = useState<string | null>(null);
   const [country, setCountry] = useState<CountryCode>(DEFAULT_COUNTRY);
@@ -64,21 +60,7 @@ export function ContactForm({ interests }: { interests: readonly string[] }) {
       return;
     }
 
-    const values = readValues(new FormData(form));
-    setIsSending(true);
-    window.setTimeout(() => setIsSending(false), SENDING_RESET_MS);
-    window.open(
-      buildMailto(CONTACT.email, {
-        name: values.name,
-        company: values.company,
-        email: values.email,
-        phone: formatPhone(values.phoneCountry, values.phone) ?? "",
-        isWhatsapp: values.whatsapp === "yes",
-        interest: values.interest,
-        message: values.message,
-      }),
-      "_self",
-    );
+    setIsNotSent(true);
   }
 
   const fields = CONTACT_FORM.fields;
@@ -183,23 +165,13 @@ export function ContactForm({ interests }: { interests: readonly string[] }) {
           )}
         </FormField>
       </div>
-      <div className="flex flex-col gap-3 sm:col-span-2">
-        <button
-          type="submit"
-          disabled={isSending}
-          className={buttonClass(
-            "primary",
-            "cursor-pointer self-start disabled:cursor-wait disabled:opacity-70",
-            true,
-          )}
-        >
+      <div className="sm:col-span-2">
+        <button type="submit" className={buttonClass("primary", "cursor-pointer", true)}>
           {CONTACT_FORM.submit}
           <ButtonArrow />
         </button>
-        <p aria-live="polite" className="text-sm text-ink-soft">
-          {isSending ? CONTACT_FORM.sending : CONTACT_FORM.hint}
-        </p>
       </div>
+      <EnquiryErrorDialog isOpen={isNotSent} onClose={() => setIsNotSent(false)} />
     </form>
   );
 }
