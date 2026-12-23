@@ -88,7 +88,7 @@ export function ContactForm({ interests }: { interests: readonly string[] }) {
       noValidate
       onSubmit={handleSubmit}
       aria-labelledby="contact-form-title"
-      className="grid gap-5 sm:grid-cols-2"
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2"
     >
       <h3 id="contact-form-title" className="font-display text-3xl sm:col-span-2">
         {CONTACT_FORM.title}
@@ -135,7 +135,7 @@ export function ContactForm({ interests }: { interests: readonly string[] }) {
           )}
         </FormField>
       </div>
-      <div className="grid items-start gap-5 sm:col-span-2 sm:grid-cols-[1fr_auto]">
+      <div className="grid grid-cols-1 items-start gap-5 sm:col-span-2 sm:grid-cols-[1fr_auto]">
         <FormField
           name="phone"
           label={fields.phone.label}

@@ -13,8 +13,8 @@ const INTERESTS = [...SERVICES.map((service) => service.name), CONTACT_FORM.othe
 
 /**
  * Contact. Type B sheet. Signature move: the email address is set as one oversized line that is the whole row's
- * link, so the primary action is the biggest thing on the navy sheet; the form, on a white panel
- * with a sliced corner, sits beside two quiet facts.
+ * link, so the primary action is the biggest thing on the navy sheet; the form, on a plain white
+ * panel, sits beside two quiet facts.
  */
 export function ContactSection() {
   return (
@@ -79,12 +79,11 @@ export function ContactSection() {
                 </dd>
               </div>
             </dl>
-            <div
-              id="contact-form"
-              data-reveal
-              className="bg-surface p-6 text-ink slice-tl sm:p-8 lg:col-span-8 lg:p-10"
-            >
-              <ContactForm interests={INTERESTS} />
+            {/* The scroll target stays still: a link that lands on a rising box ends up under the header. */}
+            <div id="contact-form" className="min-w-0 lg:col-span-8">
+              <div data-reveal className="bg-surface p-6 text-ink sm:p-8 lg:p-10">
+                <ContactForm interests={INTERESTS} />
+              </div>
             </div>
           </div>
         </Container>

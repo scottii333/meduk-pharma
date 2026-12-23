@@ -127,7 +127,7 @@ export function PhoneField({
         placeholder={text.placeholder}
         aria-invalid={isInvalid}
         aria-describedby={describedBy}
-        className="min-w-0 flex-1 px-3 sm:px-4"
+        className="min-w-0 flex-1 px-2 sm:px-4"
       />
     </div>
   );
