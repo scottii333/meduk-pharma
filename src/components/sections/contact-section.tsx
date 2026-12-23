@@ -3,21 +3,24 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/reveal";
 import { ContactForm } from "@/components/sections/contact-form";
 import { Container } from "@/components/ui/container";
-import { CONTACT_SECTION } from "@/content/contact";
+import { CONTACT_FORM, CONTACT_SECTION } from "@/content/contact";
+import { SERVICES } from "@/content/services";
 import { CONTACT, GROUP } from "@/content/site";
 
-const TERM = "text-sm font-semibold tracking-widest text-sage-300 uppercase";
+const TERM = "text-sm font-semibold tracking-widest text-sky-300 uppercase";
+const INTERESTS = [...SERVICES.map((service) => service.name), CONTACT_FORM.otherInterest];
 
 /**
- * Contact. Signature move: the email address is set as one oversized line that is the whole row's
- * link, so the primary action is the biggest thing on the dark sheet; the form sits beside two quiet facts.
+ * Contact. Type B sheet. Signature move: the email address is set as one oversized line that is the whole row's
+ * link, so the primary action is the biggest thing on the navy sheet; the form, on a white panel
+ * with a sliced corner, sits beside two quiet facts.
  */
 export function ContactSection() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="relative -mt-10 rounded-t-sheet bg-forest-950 py-24 text-paper lg:py-32"
+      className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand py-24 text-surface lg:py-32"
     >
       <Reveal>
         <Container className="flex flex-col gap-12 lg:gap-16">
@@ -29,7 +32,7 @@ export function ContactSection() {
             >
               {CONTACT_SECTION.title}
             </h2>
-            <p data-reveal className="text-base text-sage-300 lg:text-lg">
+            <p data-reveal className="text-base text-sky-300 lg:text-lg">
               {CONTACT_SECTION.intro}
             </p>
           </div>
@@ -38,7 +41,7 @@ export function ContactSection() {
             data-reveal
             href={`mailto:${CONTACT.email}`}
             aria-label={`${CONTACT_SECTION.rows.email}: ${CONTACT.email}`}
-            className="group flex min-w-0 items-center justify-between gap-4 border-y border-sage-300/25 py-8 transition-colors duration-300 ease-smooth hover:text-signal lg:py-12"
+            className="group flex min-w-0 items-center justify-between gap-4 border-y border-sky-300/25 py-8 transition-colors duration-300 ease-smooth hover:text-signal lg:py-12"
           >
             {/* The size follows the width so the whole address stays on one line from 320px up. */}
             <span className="min-w-0 font-display text-[clamp(1.05rem,5.4vw,3.5rem)] leading-tight tracking-display break-all">
@@ -46,7 +49,7 @@ export function ContactSection() {
             </span>
             <span
               aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-full border border-sage-300/40 transition-[background-color,border-color,color,scale] duration-300 ease-smooth group-hover:border-signal group-hover:bg-signal group-hover:text-forest-950 group-active:scale-95 sm:size-11 lg:size-16"
+              className="flex size-9 shrink-0 items-center justify-center rounded-chip border border-sky-300/40 transition-[background-color,border-color,color,scale] duration-300 ease-smooth group-hover:border-signal group-hover:bg-signal group-hover:text-navy-950 group-active:scale-95 sm:size-11 lg:size-16"
             >
               <ArrowUpRight className="size-5 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5 lg:size-7" />
             </span>
@@ -77,9 +80,9 @@ export function ContactSection() {
             <div
               id="contact-form"
               data-reveal
-              className="rounded-t-sheet rounded-b-xl bg-paper p-6 text-ink sm:p-8 lg:col-span-8 lg:p-10"
+              className="bg-surface p-6 text-ink slice-tl sm:p-8 lg:col-span-8 lg:p-10"
             >
-              <ContactForm />
+              <ContactForm interests={INTERESTS} />
             </div>
           </div>
         </Container>

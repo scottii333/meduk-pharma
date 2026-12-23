@@ -25,6 +25,7 @@
     "test:visual:update": "playwright test --grep @visual --update-snapshots"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@gsap/react": "^2.1.2",
     "gsap": "^3.15.1",
     "lucide-react": "^1.84.0",
