@@ -26,11 +26,16 @@ for (const route of ROUTES) {
       const targets = document.querySelectorAll<HTMLElement>(
         "a[href], button, input, select, textarea, [role='button']",
       );
-      return [...targets]
-        .filter((el) => el.offsetParent !== null && !el.classList.contains("sr-only"))
-        .map((el) => ({ el, box: el.getBoundingClientRect() }))
-        .filter(({ box }) => box.width < min || box.height < min)
-        .map(({ el, box }) => `${el.outerHTML.slice(0, 80)} (${box.width}x${box.height})`);
+      return (
+        [...targets]
+          .filter((el) => el.offsetParent !== null && !el.classList.contains("sr-only"))
+          .map((el) => ({ el, box: el.getBoundingClientRect() }))
+          // 1px elements are visually hidden on purpose (the select's hidden form input), never tapped.
+          .filter(
+            ({ box }) => (box.width > 1 || box.height > 1) && (box.width < min || box.height < min),
+          )
+          .map(({ el, box }) => `${el.outerHTML.slice(0, 80)} (${box.width}x${box.height})`)
+      );
     }, MIN_TAP_TARGET);
     expect(tooSmall).toEqual([]);
   });
