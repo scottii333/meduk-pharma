@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
+import { ScrollDrift } from "@/components/motion/scroll-drift";
 import { Container } from "@/components/ui/container";
 import { LogoFull } from "@/components/ui/logo";
 import { CONTACT, GROUP, NAV_LINKS, SITE } from "@/content/site";
@@ -71,24 +72,25 @@ export async function SiteFooter() {
         </Container>
 
         {/* The wordmark is cut by the page's bottom edge on purpose; its size follows the screen width. */}
-        <svg
-          data-reveal
-          aria-hidden="true"
-          viewBox="0 0 640 170"
-          className="mx-auto mt-6 block w-full max-w-7xl select-none"
-        >
-          <text
-            x="320"
-            y="180"
-            textAnchor="middle"
-            fontSize="200"
-            fontWeight="600"
-            letterSpacing="-6"
-            className="fill-sky-200 font-display"
+        <ScrollDrift from={45} to={0} end="bottom bottom">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 640 170"
+            className="mx-auto mt-6 block w-full max-w-7xl select-none"
           >
-            {SITE.shortName}
-          </text>
-        </svg>
+            <text
+              x="320"
+              y="180"
+              textAnchor="middle"
+              fontSize="200"
+              fontWeight="600"
+              letterSpacing="-6"
+              className="fill-sky-200 font-display"
+            >
+              {SITE.shortName}
+            </text>
+          </svg>
+        </ScrollDrift>
       </Reveal>
     </footer>
   );
