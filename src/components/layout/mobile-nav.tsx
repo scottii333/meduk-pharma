@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type MouseEvent } from "react";
 
 import { buttonClass, ButtonArrow } from "@/components/ui/button-link";
@@ -125,9 +126,12 @@ export function MobileNav() {
   // The menu closes first; then the page glides (CSS smooth scroll) to the section.
   const handleLink = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    const { hash } = event.currentTarget;
+    const { hash, href } = event.currentTarget;
     close(() => {
-      document.querySelector(hash)?.scrollIntoView();
+      const target = document.querySelector(hash);
+      // On the 404 and error pages there is no such section: go to the homepage instead.
+      if (!target) return window.location.assign(href);
+      target.scrollIntoView();
       window.history.replaceState(null, "", hash);
     });
   };
@@ -199,14 +203,14 @@ export function MobileNav() {
             >
               {CONTACT.email}
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               onClick={handleLink}
               className={buttonClass("signal", "w-full justify-between pl-6", true)}
             >
               Contact us
               <ButtonArrow variant="signal" />
-            </a>
+            </Link>
           </div>
         </div>
       </dialog>

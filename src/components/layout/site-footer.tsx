@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
@@ -61,10 +63,10 @@ export async function SiteFooter() {
             <p>
               © {year} {SITE.name}. A member of {GROUP.name}.
             </p>
-            <a href="#top" className={`${LINK} gap-1.5 text-ink`}>
+            <Link href="/#top" className={`${LINK} gap-1.5 text-ink`}>
               Back to top
               <ArrowUp aria-hidden="true" className="size-4" />
-            </a>
+            </Link>
           </div>
         </Container>
 

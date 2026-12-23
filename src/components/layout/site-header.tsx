@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { LogoLockup } from "@/components/ui/logo";
@@ -14,16 +16,16 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-surface text-ink">
       <Container className="flex h-20 items-center gap-6">
-        <a
-          href="#top"
+        <Link
+          href="/"
           aria-label={`${SITE.name} home`}
           className="mr-auto inline-flex min-h-11 shrink-0 items-center"
         >
           <LogoLockup />
-        </a>
+        </Link>
         <HeaderNav />
         <ButtonLink
-          href="#contact"
+          href="/#contact"
           className="hidden md:inline-flex lg:min-h-11 lg:px-5 lg:text-sm"
         >
           Contact us

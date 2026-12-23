@@ -35,7 +35,7 @@ export const GROUP = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Why Meduk", href: "#why" },
+  { label: "Services", href: "/#services" },
+  { label: "About", href: "/#about" },
+  { label: "Why Meduk", href: "/#why" },
 ] as const;
