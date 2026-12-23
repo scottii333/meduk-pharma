@@ -14,10 +14,15 @@ const RISE = { distance: 48, duration: 0.9, stagger: 0.1, start: "top 88%" } as 
 const HIDDEN = {
   rise: { y: RISE.distance, autoAlpha: 0 },
   mask: { yPercent: 100, clipPath: "inset(0% 0% 100% 0%)" },
+  image: { clipPath: "inset(100% 0% 0% 0%)", scale: 1.12 },
+  line: { scaleX: 0 },
 } as const;
 
+const hiddenFor = (kind?: string) =>
+  kind === "mask" || kind === "image" || kind === "line" ? HIDDEN[kind] : HIDDEN.rise;
+
 /**
- * Brings each `[data-reveal]` child into place the first time it scrolls into view; children that
+ * `data-reveal="image"` wipes a photo up while it settles from a zoom. Brings each `[data-reveal]` child into place the first time it scrolls into view; children that
  * arrive together follow one another. They are only hidden after hydration, so nothing is lost
  * without JS or with reduced motion.
  */
@@ -29,9 +34,7 @@ export function Reveal({ className, children }: RevealProps) {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const items = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-        items.forEach((item) =>
-          gsap.set(item, item.dataset.reveal === "mask" ? HIDDEN.mask : HIDDEN.rise),
-        );
+        items.forEach((item) => gsap.set(item, hiddenFor(item.dataset.reveal)));
         ScrollTrigger.batch(items, {
           start: RISE.start,
           once: true,
@@ -39,13 +42,15 @@ export function Reveal({ className, children }: RevealProps) {
             gsap.to(batch, {
               y: 0,
               yPercent: 0,
+              scale: 1,
+              scaleX: 1,
               autoAlpha: 1,
               clipPath: "inset(0% 0% 0% 0%)",
               duration: RISE.duration,
               ease: "power3.out",
               stagger: RISE.stagger,
               overwrite: true,
-              clearProps: "clipPath",
+              clearProps: "clipPath,scale",
             }),
         });
       });
