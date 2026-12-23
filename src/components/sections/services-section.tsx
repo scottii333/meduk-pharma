@@ -13,12 +13,16 @@ const LIST = {
 } as const;
 
 /**
- * What we do. Signature move: on laptops a pinned arch stage follows the hovered service; on phones
- * the same four photos swipe as arch cards.
+ * What we do. Type B: a rounded sheet over the hero, every part inside square. Signature move: on laptops a pinned sliced stage follows the hovered service; on phones
+ * the same four photos swipe as sliced cards.
  */
 export function ServicesSection() {
   return (
-    <section id="services" aria-labelledby="services-title" className="bg-paper py-24 lg:py-32">
+    <section
+      id="services"
+      aria-labelledby="services-title"
+      className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand py-24 text-surface lg:py-32"
+    >
       <Reveal>
         <Container className="flex flex-col gap-12 lg:gap-16">
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-16">
@@ -30,10 +34,8 @@ export function ServicesSection() {
               {SERVICES_SECTION.title}
             </h2>
             <div data-reveal className="flex flex-col items-start gap-5 lg:col-span-7">
-              <p className="max-w-md text-base text-ink-soft lg:text-lg">
-                {SERVICES_SECTION.intro}
-              </p>
-              <ButtonLink href="#contact" variant="outline" hasArrow>
+              <p className="max-w-md text-base text-sky-300 lg:text-lg">{SERVICES_SECTION.intro}</p>
+              <ButtonLink href="#contact" variant="signal" hasArrow>
                 {SERVICES_SECTION.cta}
               </ButtonLink>
             </div>

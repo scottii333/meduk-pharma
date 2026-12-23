@@ -29,13 +29,13 @@ describe("ServiceStage", () => {
     const user = userEvent.setup();
     renderStage();
     const second = screen.getByRole("link", { name: /Consulting & Advisory/ });
-    expect(second).not.toHaveClass("bg-forest-950");
+    expect(second).not.toHaveClass("bg-surface");
 
     await user.tab();
     await user.tab();
 
     expect(second).toHaveFocus();
-    expect(second).toHaveClass("bg-forest-950");
+    expect(second).toHaveClass("bg-surface");
   });
 
   it("tells the contact form which service was picked", async () => {

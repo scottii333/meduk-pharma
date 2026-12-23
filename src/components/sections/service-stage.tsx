@@ -17,7 +17,7 @@ type ServiceStageProps = {
 };
 
 /**
- * Laptops: a pinned arch stage on the left shows the media of whichever service the pointer or
+ * Laptops: a pinned sliced stage on the left shows the media of whichever service the pointer or
  * keyboard is on; the services are large type rows on the right.
  */
 export function ServiceStage({ label, services, href, actionLabel, className }: ServiceStageProps) {
@@ -28,7 +28,7 @@ export function ServiceStage({ label, services, href, actionLabel, className }: 
       <div className="sticky top-28 col-span-5">
         <div
           aria-hidden="true"
-          className="relative aspect-4/5 overflow-hidden rounded-t-full bg-forest-950"
+          className="relative aspect-4/5 overflow-hidden bg-navy-950 slice-tr"
         >
           {services.map(({ name, media }, index) => (
             <div
@@ -45,7 +45,7 @@ export function ServiceStage({ label, services, href, actionLabel, className }: 
       </div>
       <ul aria-label={label} className="col-span-7">
         {services.map(({ name }, index) => (
-          <li key={name} data-reveal className="border-t border-ink/20 last:border-b">
+          <li key={name} data-reveal className="border-t border-sky-300/25 last:border-b">
             <a
               href={href}
               onClick={() => requestServiceEnquiry(name)}
@@ -53,14 +53,14 @@ export function ServiceStage({ label, services, href, actionLabel, className }: 
               onFocus={() => setActive(index)}
               className={cn(
                 "group/row -mx-4 flex min-h-28 items-center gap-8 px-4 py-5 transition-[background-color,color] duration-500 ease-smooth focus-visible:outline-offset-0",
-                index === active ? "bg-forest-950 text-paper" : "text-ink",
+                index === active ? "bg-surface text-ink" : "text-surface",
               )}
             >
               <span
                 aria-hidden="true"
                 className={cn(
                   "w-7 shrink-0 text-sm font-semibold transition-colors duration-500 ease-smooth",
-                  index === active ? "text-signal" : "text-forest-700",
+                  index === active ? "text-blue-700" : "text-signal",
                 )}
               >
                 0{index + 1}
@@ -71,9 +71,9 @@ export function ServiceStage({ label, services, href, actionLabel, className }: 
               <span
                 aria-hidden="true"
                 className={cn(
-                  "inline-flex size-11 shrink-0 items-center justify-center rounded-full border transition-[background-color,color,border-color,rotate] duration-500 ease-smooth",
+                  "inline-flex size-11 shrink-0 items-center justify-center rounded-chip border transition-[background-color,color,border-color,rotate] duration-500 ease-smooth",
                   index === active
-                    ? "-rotate-45 border-signal bg-signal text-ink"
+                    ? "-rotate-45 border-blue-700 bg-blue-700 text-surface"
                     : "border-current",
                 )}
               >

@@ -20,7 +20,7 @@ type ServiceCardsProps = {
   className?: string;
 };
 
-/** Phones and tablets: arch-cropped photo cards that swipe sideways with scroll snap. */
+/** Phones and tablets: photo cards with a sliced corner that swipe sideways with scroll snap. */
 export function ServiceCards({ label, services, href, actionLabel, className }: ServiceCardsProps) {
   return (
     <ul
@@ -37,7 +37,7 @@ export function ServiceCards({ label, services, href, actionLabel, className }: 
             onClick={() => requestServiceEnquiry(name)}
             className="group/card flex flex-col gap-4"
           >
-            <span className="relative block aspect-4/5 overflow-hidden rounded-t-full bg-sage-200">
+            <span className="relative block aspect-4/5 overflow-hidden bg-sky-200 slice-tr">
               <MediaFrame
                 media={media}
                 sizes="(min-width: 640px) 44vw, 78vw"
@@ -45,18 +45,15 @@ export function ServiceCards({ label, services, href, actionLabel, className }: 
               />
             </span>
             <span className="flex items-center gap-4">
-              <span
-                aria-hidden="true"
-                className="w-7 shrink-0 text-sm font-semibold text-forest-700"
-              >
+              <span aria-hidden="true" className="w-7 shrink-0 text-sm font-semibold text-signal">
                 0{index + 1}
               </span>
-              <span className="min-w-0 flex-1 font-display text-2xl leading-tight">
+              <span className="min-w-0 flex-1 font-display text-2xl leading-tight text-surface">
                 <span className="sr-only">{actionLabel}</span> {name}
               </span>
               <span
                 aria-hidden="true"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-ink/30"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-chip border border-sky-300/40"
               >
                 <ArrowRight className="size-5" />
               </span>
