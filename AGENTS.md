@@ -137,7 +137,7 @@ src/
     ui/                 Primitives with no business logic: button-link, container, logo, input, select, switch, phone-field, form-field
     layout/             site-header, header-nav, mobile-nav, welcome-screen, site-footer
     sections/           Page sections: hero-section, services-section
-    motion/             "use client" GSAP wrappers: reveal, scrub-text, hero-parallax, side-scroll
+    motion/             "use client" GSAP wrappers: reveal, scrub-text, hero-parallax, sheet-expand, scroll-drift, velocity-ticker
   content/              Typed facts and copy: site.ts, services.ts, values.ts
   lib/                  Pure helpers: gsap.ts (plugin registration), seo/ (JSON-LD builders)
   hooks/                use-*.ts client hooks
@@ -220,7 +220,7 @@ docs/source/            Client source files (gitignored)
 
 - In-page links glide (`scroll-behavior: smooth` in `globals.css`, with `scroll-padding-top` for the header). The mobile menu closes first, then the page glides.
 - Buttons, links and cards ease on hover and press with the shared `ease-smooth` token: pills dip on press (`active:scale-97`), arrows nudge, underlines draw. Transition only paint and transform properties.
-- **Every section animates in (owner rule, from midline-mercantile).** Each section is wrapped in `<Reveal>` with `data-reveal` on its main blocks (2 to 6 per section). A CSS-only welcome screen (`welcome-screen.tsx`, `.welcome` in `globals.css`) plays on every full load, under 2 seconds, and is skipped under reduced motion. Ambient motion (ticker, parallax) uses transform and opacity only. Numbers would use a count-up, but the site shows no unconfirmed figures.
+- **Every section animates in (owner rule, from midline-mercantile).** Each section is wrapped in `<Reveal>` with `data-reveal` on its main blocks (2 to 6 per section). A CSS-only welcome screen (`welcome-screen.tsx`, `.welcome` in `globals.css`) plays on every full load, under 2 seconds, and is skipped under reduced motion. Ambient motion (ticker, parallax) uses transform and opacity only. Scroll motion has one job per section: type B sheets widen as they arrive (`SheetExpand`), photos wipe up (`data-reveal="image"`, `MediaStack`), the about photo and footer wordmark drift (`ScrollDrift`), and the ticker speeds up with the scroll (`VelocityTicker`). Numbers would use a count-up, but the site shows no unconfirmed figures.
 - Overlays (menu) open and close with motion: the menu grows as a circle from its button and its links rise in. Forms show their state ("Opening your email app…") instead of changing silently.
 - Route changes, once there is more than one page, use React `<ViewTransition>` with GSAP (read `node_modules/next/dist/docs/01-app/02-guides/view-transitions.md` first). No hard cuts, no white flash.
 - Under `prefers-reduced-motion: reduce`, all of this becomes instant, never broken.
