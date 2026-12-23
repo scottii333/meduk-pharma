@@ -31,7 +31,7 @@ function MenuLines({ isCross }: { isCross: boolean }) {
 }
 
 const ROUND_BUTTON =
-  "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-paper/15 transition-[background-color,scale] duration-300 ease-smooth hover:bg-paper/25 active:scale-95";
+  "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[background-color,scale] duration-300 ease-smooth active:scale-95";
 
 const buttonRadius = (button: HTMLElement | null) => (button?.offsetWidth ?? 0) / 2;
 
@@ -141,10 +141,7 @@ export function MobileNav() {
         aria-expanded={isOpen}
         aria-controls="mobile-nav"
         onClick={handleOpen}
-        className={cn(
-          ROUND_BUTTON,
-          "group-data-[solid=true]/header:bg-ink/5 group-data-[solid=true]/header:hover:bg-ink/10 md:hidden",
-        )}
+        className={cn(ROUND_BUTTON, "bg-ink/5 hover:bg-ink/10 md:hidden")}
       >
         <MenuLines isCross={false} />
       </button>
@@ -165,15 +162,15 @@ export function MobileNav() {
       >
         <div
           data-panel
-          className="flex h-full flex-col bg-forest-950 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-paper sm:px-6"
+          className="on-dark flex h-full flex-col bg-navy-950 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-surface sm:px-6"
         >
           {/* Same height and spot as the header, so this button lands exactly on the menu button. */}
-          <div className="flex h-20 shrink-0 items-center justify-end">
+          <div className="flex h-20 shrink-0 items-center justify-end pr-1.5">
             <button
               type="button"
               aria-label="Close menu"
               onClick={() => close()}
-              className={ROUND_BUTTON}
+              className={cn(ROUND_BUTTON, "bg-surface/15 hover:bg-surface/25")}
             >
               <MenuLines isCross={isCross} />
             </button>
@@ -184,7 +181,7 @@ export function MobileNav() {
                 key={link.href}
                 href={link.href}
                 onClick={handleLink}
-                className="flex min-h-18 items-center overflow-hidden border-b border-sage-300/25"
+                className="flex min-h-18 items-center overflow-hidden border-b border-sky-300/25"
               >
                 <span data-link className="flex items-baseline gap-4">
                   <span aria-hidden="true" className="text-sm font-semibold text-signal">
