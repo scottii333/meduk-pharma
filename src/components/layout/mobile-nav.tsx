@@ -165,7 +165,7 @@ export function MobileNav() {
           className="on-dark flex h-full flex-col bg-navy-950 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-surface sm:px-6"
         >
           {/* Same height and spot as the header, so this button lands exactly on the menu button. */}
-          <div className="flex h-20 shrink-0 items-center justify-end pr-1.5">
+          <div className="flex h-20 shrink-0 items-center justify-end">
             <button
               type="button"
               aria-label="Close menu"

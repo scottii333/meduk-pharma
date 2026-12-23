@@ -73,8 +73,16 @@
   /* The values ticker moves by exactly one copy of its words, so the loop never jumps. */
   --animate-marquee: marquee 45s linear infinite;
 
+  --animate-marquee-reverse: marquee-reverse 60s linear infinite;
+
   @keyframes marquee {
     to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes marquee-reverse {
+    from {
       transform: translateX(-50%);
     }
   }
@@ -284,5 +292,26 @@
 @keyframes welcome-draw {
   from {
     transform: scaleX(0);
+  }
+}
+
+/* The header edge fills as the page scrolls, where the browser supports scroll timelines; elsewhere it stays full. */
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    transform-origin: left;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress {
+    animation: none;
   }
 }
