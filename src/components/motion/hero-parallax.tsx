@@ -10,9 +10,10 @@ type HeroParallaxProps = {
 };
 
 const DRIFT = { scale: 1.14, y: "8%" } as const;
+const SHADE = 0.6;
 
 /**
- * Pushes the hero photo (`[data-photo]`) in and down as the hero scrolls away. Tablet and up only,
+ * Pushes the hero photo (`[data-photo]`) in and down and dims it (`[data-shade]`) as the hero scrolls away. Tablet and up only,
  * so phones keep a still, cheap hero. Copy and buttons never move.
  */
 export function HeroParallax({ className, children }: HeroParallaxProps) {
@@ -28,6 +29,11 @@ export function HeroParallax({ className, children }: HeroParallaxProps) {
         gsap.to("[data-photo]", {
           scale: DRIFT.scale,
           y: DRIFT.y,
+          ease: "none",
+          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
+        });
+        gsap.to("[data-shade]", {
+          opacity: SHADE,
           ease: "none",
           scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
         });

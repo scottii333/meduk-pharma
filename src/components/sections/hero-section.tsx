@@ -37,6 +37,11 @@ export function HeroSection() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950/75 via-navy-950/35 to-navy-950/5"
         />
+        <div
+          data-shade
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-navy-950 opacity-0"
+        />
         <Container className="flex min-h-0 flex-1 items-center py-8 lg:py-10">
           <div className="flex max-w-2xl flex-col gap-6 lg:max-w-3xl">
             <h1 id="hero-title" className="font-display text-display tracking-display">
