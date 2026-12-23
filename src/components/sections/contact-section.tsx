@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { Reveal } from "@/components/motion/reveal";
+import { SheetExpand } from "@/components/motion/sheet-expand";
 import { ContactForm } from "@/components/sections/contact-form";
 import { Container } from "@/components/ui/container";
 import { CONTACT_FORM, CONTACT_SECTION } from "@/content/contact";
@@ -22,6 +23,7 @@ export function ContactSection() {
       aria-labelledby="contact-title"
       className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand py-24 text-surface lg:py-32"
     >
+      <SheetExpand />
       <Reveal>
         <Container className="flex flex-col gap-12 lg:gap-16">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">

@@ -85,7 +85,7 @@ export function PhoneField({
           value={country}
           onValueChange={(value) => value && onCountryChange(value as CountryCode)}
         >
-          <SelectTrigger aria-label={text.country} className="w-auto min-w-30 shrink-0">
+          <SelectTrigger aria-label={text.country} className="w-auto shrink-0 px-3 sm:min-w-30">
             <span className="flex items-center gap-2">
               <Flag code={country} />
               <span className="text-sm tabular-nums">+{dialCodeOf(country)}</span>
@@ -127,7 +127,7 @@ export function PhoneField({
         placeholder={text.placeholder}
         aria-invalid={isInvalid}
         aria-describedby={describedBy}
-        className="min-w-0 flex-1"
+        className="min-w-0 flex-1 px-3 sm:px-4"
       />
     </div>
   );
