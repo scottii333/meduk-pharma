@@ -9,11 +9,19 @@ type MediaFrameProps = {
   sizes: string;
   /** The page's LCP photo: preloaded, and its video is fetched early. */
   isHero?: boolean;
+  /** Phones show the brand gradient until the video is ready, so the headline stays the first paint. */
+  isPosterHiddenOnPhone?: boolean;
   className?: string;
 };
 
 /** A photo that fills its parent, with the optional looping video laid over it. */
-export function MediaFrame({ media, sizes, isHero = false, className }: MediaFrameProps) {
+export function MediaFrame({
+  media,
+  sizes,
+  isHero = false,
+  isPosterHiddenOnPhone = false,
+  className,
+}: MediaFrameProps) {
   return (
     <>
       <Image
@@ -22,7 +30,7 @@ export function MediaFrame({ media, sizes, isHero = false, className }: MediaFra
         fill
         sizes={sizes}
         preload={isHero}
-        className={cn("object-cover", className)}
+        className={cn("object-cover", isPosterHiddenOnPhone && "max-md:hidden", className)}
       />
       {media.video ? <LoopVideo src={media.video} isEager={isHero} className={className} /> : null}
     </>

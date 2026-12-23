@@ -19,7 +19,7 @@ export type Media = {
 export const MEDIA = {
   hero: {
     image: hero,
-    alt: "Green and white capsules beside a foil blister pack on a dark green surface",
+    alt: "Blue and white capsules beside a foil blister pack on a dark navy surface",
     video: "/video/hero.mp4",
   },
   distribution: {
