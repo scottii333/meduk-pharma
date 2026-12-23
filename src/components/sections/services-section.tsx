@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { SheetExpand } from "@/components/motion/sheet-expand";
 import { ServiceCards } from "@/components/sections/service-cards";
 import { ServiceStage } from "@/components/sections/service-stage";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -23,6 +24,7 @@ export function ServicesSection() {
       aria-labelledby="services-title"
       className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand py-24 text-surface lg:py-32"
     >
+      <SheetExpand />
       <Reveal>
         <Container className="flex flex-col gap-12 lg:gap-16">
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-16">

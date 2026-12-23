@@ -31,31 +31,34 @@ export function ServiceCards({ label, services, href, actionLabel, className }: 
       )}
     >
       {services.map(({ name, media }, index) => (
-        <li key={name} data-reveal className="w-[78%] shrink-0 snap-start sm:w-[44%]">
+        <li key={name} className="w-[78%] shrink-0 snap-start sm:w-[44%]">
           <a
             href={href}
             onClick={() => requestServiceEnquiry(name)}
             className="group/card flex flex-col gap-4"
           >
-            <span className="relative block aspect-4/5 overflow-hidden bg-sky-200 slice-tr">
+            <span
+              data-reveal="image"
+              className="relative block aspect-4/5 overflow-hidden bg-sky-200 slice-tr"
+            >
               <MediaFrame
                 media={media}
                 sizes="(min-width: 640px) 44vw, 78vw"
                 className="transition-transform duration-700 ease-smooth group-focus-visible/card:scale-105 group-active/card:scale-105"
               />
-            </span>
-            <span className="flex items-center gap-4">
-              <span aria-hidden="true" className="w-7 shrink-0 text-sm font-semibold text-signal">
-                0{index + 1}
-              </span>
-              <span className="min-w-0 flex-1 font-display text-2xl leading-tight text-surface">
-                <span className="sr-only">{actionLabel}</span> {name}
-              </span>
               <span
                 aria-hidden="true"
-                className="inline-flex size-11 shrink-0 items-center justify-center rounded-chip border border-sky-300/40"
+                className="absolute bottom-0 left-0 inline-flex size-12 items-center justify-center bg-surface text-ink transition-[background-color,color] duration-300 ease-smooth group-active/card:bg-signal"
               >
                 <ArrowRight className="size-5" />
+              </span>
+            </span>
+            <span className="flex items-baseline gap-3">
+              <span aria-hidden="true" className="w-6 shrink-0 text-sm font-semibold text-signal">
+                0{index + 1}
+              </span>
+              <span className="min-w-0 flex-1 font-display text-xl leading-tight break-words text-surface sm:text-2xl">
+                <span className="sr-only">{actionLabel}</span> {name}
               </span>
             </span>
           </a>

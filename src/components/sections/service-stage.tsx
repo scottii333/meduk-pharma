@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 
 import type { ServiceItem } from "@/components/sections/service-cards";
-import { MediaFrame } from "@/components/ui/media-frame";
+import { MediaStack } from "@/components/sections/media-stack";
 import { cn } from "@/lib/cn";
 import { requestServiceEnquiry } from "@/lib/service-enquiry";
 
@@ -30,17 +30,7 @@ export function ServiceStage({ label, services, href, actionLabel, className }: 
           aria-hidden="true"
           className="relative aspect-4/5 overflow-hidden bg-navy-950 slice-tr"
         >
-          {services.map(({ name, media }, index) => (
-            <div
-              key={name}
-              className={cn(
-                "absolute inset-0 transition-[opacity,scale] duration-700 ease-smooth",
-                index === active ? "scale-100 opacity-100" : "scale-105 opacity-0",
-              )}
-            >
-              <MediaFrame media={media} sizes="28rem" />
-            </div>
-          ))}
+          <MediaStack items={services.map((item) => item.media)} active={active} sizes="28rem" />
         </div>
       </div>
       <ul aria-label={label} className="col-span-7">
