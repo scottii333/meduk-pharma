@@ -23,7 +23,7 @@ Act as one senior product team in a single agent. The lead role is **Senior Prod
 - **Visual design.** Strong hierarchy through scale, weight and space; brand tokens only (§9); an 8px spacing rhythm; modern, award-level layouts with no generic templates (§11).
 - **Interaction design.** Every interactive element is designed in all states: default, hover, focus-visible, active, disabled, loading, empty, error and success. Feedback within 100ms. No dead ends, no dead CTAs.
 - **Content design.** Copy is part of the design: short, on point, label-style titles (§11). Write the words before styling the box.
-- **Design systems.** Build from tokens and reusable primitives; extend the system instead of one-off styling. Keep one shape language (arch, disc, pill, hairline, rounded-top sheet) and one motion language.
+- **Design systems.** Build from tokens and reusable primitives; extend the system instead of one-off styling. Keep one shape language (the A/B rhythm in §9) and one motion language.
 - **Accessibility by design.** WCAG 2.2 AA is a design input, not a fix at the end (§14).
 - **Critique and recommend.** Review your own work against the `web-design-guidelines` and `accessibility` skills before showing it. When asked for design options, give two clearly different concepts, each with a desktop and a mobile frame, a short rationale and a motion plan, then recommend one.
 
@@ -82,6 +82,7 @@ Pragmatic, precise and direct, with a designer's eye and an engineer's disciplin
 - Source: the company profile text is the same as the TriVX profile, under the Meduk Pharma name (owner, 2026-12-21). The TriVX profile lives in `../trivx/docs/source/` (gitignored; ask the owner for a copy).
 - Sibling site, same group and same profile text: `../trivx`. Parent group site: `../midline-investment`. Other subsidiary sites live in `../`. Link to them; don't duplicate them.
 - **Design is its own direction, not a TriVX re-skin** (owner, 2026-12-21). Share the rules, tooling and quality bar with TriVX; do not copy its layout, palette, shapes, hero or photography.
+- **Rules follow `../midline-mercantile`** (owner, 2026-12-23): its AGENTS.md rules, section shape rhythm, form fields, welcome screen and active-section header are adopted here, with this project's own look (palette, type and shapes below). Do not copy its layout, hex texture or photography.
 
 ## 4. Facts policy
 
@@ -96,12 +97,13 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 - Why us: Innovative Products, Reliable Supply Chain, International Compliance, Community Impact.
 - Values: Innovation, Integrity, Reliability, Global Responsibility, Collaboration, Excellence.
 - Vision and mission: use the profile text word for word.
+- Logo (owner, 2026-12-23): `src/assets/images/logo.svg` (full) and `logo-mark.svg` (MK only) are vector conversions of the owner's PDF with the gradient kept as a real `linearGradient`. Never redraw, recolour or restyle them; the full logo sits only on a light surface. `src/app/icon.svg` and `apple-icon.png` are cut from the mark.
 
 **Unconfirmed:** mark with `// TODO(confirm): …` and do not publish until the owner confirms.
 
 - Meduk's phone, WhatsApp number and UK street address. The footer and contact section show the country only. No phone or WhatsApp button until a number is confirmed.
-- Logo source file (SVG). `src/components/ui/meduk-mark.tsx` and `src/app/icon.svg` are a stopgap mark. Replace them once the real logo arrives.
-- Real photography. The six images in `src/assets/images/` (hero, four services, about) are AI-generated with Google Flow (owner, 2026-12-21; sources in `docs/source/`). Replace them with Meduk's own photographs when available; no stock and no TriVX photos.
+- Real photography. The six images in `src/assets/images/` (hero, four services, about) are AI-generated with Google Flow (owner, 2026-12-21; sources in `docs/source/`). The hero photo and `public/video/hero.mp4` were colour-graded from green to the logo's blue (2026-12-23); the original sources stay in `docs/source/` and git history. Replace them with Meduk's own photographs when available; no stock and no TriVX photos.
+- Company name. The logo's wordmark reads "Medical UK Pharma"; the site text uses "Meduk Pharma" (`LOGO_WORDMARK` and `SITE.name` in `src/content/site.ts`). Confirm which is the legal and trading name.
 - UK company details (registration, regulator numbers, licences). Add nothing until given.
 - The mission's wording "supply chain-empowering" in the profile (shown as "supply chain, empowering").
 
@@ -115,11 +117,11 @@ Company facts live in `src/content/` as typed TS. Components read from there and
 | Motion    | `gsap` + `@gsap/react`, registered once in `src/lib/gsap.ts` (see §12)                      |
 | Classes   | `cn()` in `src/lib/cn.ts` (`tailwind-merge`): a class passed in always beats a built-in one |
 | Icons     | `lucide-react`, always `aria-hidden="true"` next to visible text                            |
-| Fonts     | Newsreader (display, variable with optical size) and Geist (text) via `next/font/google`    |
+| Fonts     | Outfit (display) and Geist (text) via `next/font/google`                                    |
 | Quality   | ESLint (Next + full jsx-a11y strict), Prettier + Tailwind plugin, Knip, Husky               |
 | Tests     | Vitest + Testing Library + user-event, Playwright + axe-core, Lighthouse CI                 |
 
-Add a package only when code uses it in the same change, after checking its bundle cost. Combine Tailwind classes from props with `cn()`, never with string concatenation. Tailwind scans `src/` only (`@source not` in `globals.css`). No Radix, no shadcn, no component library: native elements (`<dialog>`, `<details>`) first.
+Add a package only when code uses it in the same change, after checking its bundle cost. Combine Tailwind classes from props with `cn()`, never with string concatenation. Tailwind scans `src/` only (`@source not` in `globals.css`). No Radix, no shadcn. Native elements (`<dialog>`, `<details>`) first; `@base-ui/react` is allowed for the custom `Select` and `Switch` only (owner, 2026-12-23, as in midline-mercantile).
 
 Before using any Next.js API, read its page in `node_modules/next/dist/docs/`. In this version `next/image` uses `preload`, not `priority`, and `LayoutProps<"/">` / `PageProps<"/x">` are global types.
 
@@ -132,8 +134,8 @@ src/
   app/                  Routing only: layout, page, metadata files (robots, sitemap, manifest, icon, apple-icon, opengraph-image)
     <route>/_components/  Components used by one route only
   components/
-    ui/                 Primitives with no business logic: button-link, container, meduk-mark
-    layout/             site-header, header-shell, mobile-nav, site-footer
+    ui/                 Primitives with no business logic: button-link, container, logo, input, select, switch, phone-field, form-field
+    layout/             site-header, header-nav, mobile-nav, welcome-screen, site-footer
     sections/           Page sections: hero-section, services-section
     motion/             "use client" GSAP wrappers: reveal, scrub-text, hero-parallax, side-scroll
   content/              Typed facts and copy: site.ts, services.ts, values.ts
@@ -177,16 +179,17 @@ docs/source/            Client source files (gitignored)
 ## 9. Tailwind v4 and design tokens
 
 - **Mobile-first.** Unprefixed classes target 320px; layer up with `sm: md: lg: xl:`. Never style desktop-first and patch mobile afterwards.
-- Every color, font, radius and shadow is a `@theme` token. No raw hex like `bg-[#136b58]`. Arbitrary values only with a one-line comment saying why.
-- Brand palette, contrast-checked (ratios on `paper` unless noted):
-  - `paper` `#FAF8F3` warm off-white page. `ink` `#0E1F1B` body text (16:1). `ink-soft` `#3A4A45` secondary text (8.8:1).
-  - `forest-600` `#1A7A64` (4.9:1) and `forest-700` `#136B58` (6.1:1) for text, links and buttons on paper. `forest-800` to `forest-950` for dark bands; paper text on `forest-950` is 15.5:1.
-  - `signal` `#C8F169` is the lime accent. Only on `forest-900`/`forest-950` (9.8–12.7:1) or as decoration. Never as text on paper.
-  - `sage-100` `#E4EBE3` and `sage-200` `#CBD8CB` for quiet surfaces. `field` `#6C7C76` for input borders (4.1:1, UI needs 3:1).
+- Every color, font, radius and shadow is a `@theme` token. No raw hex like `bg-[#0e6f9c]`. Arbitrary values only with a one-line comment saying why.
+- **The palette is the logo's palette (owner rule, 2026-12-23).** Measured from the owner's artwork, never eyeballed: navy `#062946` and sea blue `#1988B7`, falling diagonally from the top-left corner. Contrast-checked (ratios on `paper` unless noted):
+  - `paper` `#F5F9FC` cool white page, `surface` `#FFFFFF` for the form panel. `ink` `#062946` (the logo navy) body text (14:1). `ink-soft` `#3F566B` secondary text (7.2:1).
+  - `blue-700` `#0E6F9C` (5.3:1) and `blue-800` `#0B5A80` for text, links and buttons on paper. `blue-600` `#1988B7` is the logo's light blue: decoration and large text only (3.8:1). `navy-800` to `navy-950` are the dark tones.
+  - **The gradient is part of the palette.** `bg-brand` is the logo's gradient (128deg, sea blue in the top-left corner falling to navy) and fills every dark band; `bg-brand-button` is the same with the light end deepened so white text keeps 4.5:1; `bg-brand-edge` is the thin header edge; `text-brand` is for large type on paper only. No other gradients, no blobs.
+  - `signal` `#4FB8E6` is the bright blue for text on the dark bands only (6.6 to 7.7:1), never on paper. `sky-100` `#E4EEF5` and `sky-200` `#C5D9E6` are quiet surfaces; `sky-300` `#9CC3DB` is secondary text on dark (9.3:1). `field` `#5F7A8E` for input borders (4.5:1 on white). `danger` `#B42318` for errors.
 - Container: `mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8` (**1280px**). The 16px gutter at 320px is mandatory. Only section backgrounds may run full-bleed; content stays in the container.
 - **Desktop is laptop-sized (owner rule).** Most visitors use phones or 1280–1536px laptops, so design desktop for 1280–1440 and keep it from feeling oversized: display headline at most 56px (`3.5rem`), section titles at most 44px, section padding at most about 140px. Larger screens only centre the 1280px content.
-- **Shape language:** the apothecary arch (full-radius top, flat bottom), the disc (circle), the pill (buttons), hairline rows, and sheets with large rounded top corners that overlap the section above. No diagonal ribbons, no leaf corners: those belong to TriVX.
-- **Type:** Newsreader for display and section titles (variable, optical size; 400, with its italic for one emphasised word at most), Geist for everything else. Never faux-bold the serif.
+- **Sections alternate shape (owner rule, 2026-12-23).** Type A (header, hero, about, values, footer): square section edges, round parts (pills, `rounded-card` photos, the bowl `rounded-b-full`). Type B (services, why, contact): a `rounded-t-band` sheet that overlaps the section above by `-mt-10`, wrapped in `.shape-sharp`, which zeroes the radius tokens so every part inside is square; its photos and panels may carry one diagonal `slice-*` cut, like the arm of the K. Keep the A, B, A, B order when adding a section and never mix both inside one section. Radii are tokens only (`rounded-pill`, `rounded-chip`, `rounded-field`, `rounded-photo`, `rounded-card`, `rounded-band`); a hard-coded `rounded-full` or `rounded-lg` would ignore `.shape-sharp`. Dropdown popups render outside the section, so they carry `shape-sharp` themselves. Never put `clip-path` on something clickable: it hides the focus ring.
+- **Surface rhythm.** No two neighbouring sections share a surface: light, gradient, light, gradient, light, gradient, light. The video hero is the one exception: it is dark, and the services sheet (a lighter gradient) rises over it. Dark bands carry `on-dark`, which flips the focus ring to `signal`.
+- **Type:** Outfit for display and section titles (500, tight tracking; its geometric forms echo the logo's wordmark), Geist for everything else. One emphasised word at most, set in `text-brand`, never italic.
 
 ## 10. Responsive: 320px is the baseline
 
@@ -201,10 +204,11 @@ docs/source/            Client source files (gitignored)
 - **No generic layouts, no AI-slop components (owner rule, 2026-12-21).** Before coding a section, write one line naming its signature move (for example "a sticky stage whose photo follows the hovered service"). A section without one is not ready. Banned as a section's main idea: equal card grids, icon-title-text rows, stacked identical cards, centred stack of heading, paragraph and button, a row of pill chips, gradient blobs, glassmorphism panels, decorative blur, stock-looking placeholder imagery, and motion that is the same fade-up on every element. Every component is built for this brand, with its own states, not copied from a template or a library look. Review each finished section against the question "could this sit on any other company's site?" and rework it if yes.
 - **Media-led (owner rule).** Real photography and short looping video carry the story; type and layout frame them. Each screen shows at most one autoplaying video. Use GSAP-level motion in the spirit of Awwwards and GSAP showcase sites: masked text reveals, scrubbed media, pinned stages, editorial indexes, marquees, oversized type.
 - **Video.** Loops are muted, `playsInline`, 5 to 8 seconds, 720p at most, H.264 MP4 (plus WebM when available), at most 1.5 MB each, no audio track, stored in `public/video/`. Every video has a poster image that is already in the page (the same photo), so a video that is missing, slow or blocked still looks finished. `LoopVideo` plays only while on screen and stays on the poster under reduced motion, Save-Data and `prefers-reduced-data`. The hero video must never be the LCP element: the poster is.
-- **Concept: the modern apothecary.** Warm paper, deep forest green, one lime signal colour, serif headlines, and realistic photography cropped into arches instead of stock photos. Calm, clinical and trustworthy; generous whitespace; strong type hierarchy.
+- **Concept: clinical precision, in the logo's colours.** Cool white paper, the logo's navy-to-blue gradient for every dark band, geometric headlines, and realistic photography in rounded (type A) or sliced (type B) frames. The full logo sits only on light surfaces, where it was drawn. Calm and trustworthy; generous whitespace; strong type hierarchy. Reference patterns researched from Awwwards (2026-12-23): rounded sheets that overlap, an editorial services index with a stage image, a sticky title beside a highlighted list, an oversized email link beside the form, a giant cropped wordmark footer. Avoid cursor-follow hover images, WebGL backgrounds, scroll-jacking, custom cursors and smooth-scroll libraries.
 - No emoji as icons. Inline SVG icons with `aria-hidden="true"`. No dead CTAs and no `href="#"`.
 - Every interactive element has hover, `focus-visible`, active and disabled states.
-- **Header and hero (owner rule).** The header is sticky, full width and square (no pill, no rounding), transparent over the hero and solid paper once the hero has scrolled away (`header-shell.tsx`): mark left, links and a "Contact us" pill right. The menu button is three lines of different lengths that morph into an X. The homepage hero fills the screen (`h-svh`). The copy, buttons and fact strip never animate.
+- **Header and hero (owner rule).** The header is a white pill that floats and sticks at the top, over the video hero and every section after it (`site-header.tsx`), so the full-colour logo always sits on the light ground it was drawn for: the MK mark with the site name left, links (the current section sits in a pill, from `use-active-section`) and a "Contact us" pill right. It is 5rem tall including its margin, which is the offset the hero is pulled up by. The menu button is three lines of different lengths that morph into an X. The homepage hero is full-bleed (owner, 2026-12-23): the loop video fills the screen (`h-svh` on desktop, `min-h-svh` on phones) under the logo's gradient, with white copy. Phones start from the gradient alone and fade the video in (the poster is hidden below 768px), so the headline stays the LCP element; a full-bleed poster image as LCP fails the mobile Lighthouse budget. The copy, buttons and fact strip never animate.
+- **Form controls are ours, never the browser's (as in midline-mercantile).** Use `Input` and `Textarea` (`ui/input.tsx`), `Select` (`ui/select.tsx`, Base UI) and `PhoneField` (country picker with flags, digits only) inside `FormField`; never a native `<select>`. The contact form checks each field as you leave it, then opens the email app with the request written out. Fields: name, company (optional), email, phone with country and a WhatsApp switch (optional), what you are interested in (the four services and one more), message.
 - No browser-default UI: no `alert()`, `confirm()` or `prompt()` (ESLint blocks `alert`).
 - **Copy is short and factual.** Headlines about 8 words at most, supporting lines one sentence. Every claim comes from `src/content/`.
 - **On point (owner rule).** The hero headline says plainly what Meduk does; the line under it is location and group. The slogan is a small tag, not the headline. Section titles are labels ("What we do", "Why Meduk", "Our values"). No intro paragraphs, no descriptions under values, service and reason lines at most about 5 words. Longer text (mission, details) belongs on its own page.
@@ -216,6 +220,7 @@ docs/source/            Client source files (gitignored)
 
 - In-page links glide (`scroll-behavior: smooth` in `globals.css`, with `scroll-padding-top` for the header). The mobile menu closes first, then the page glides.
 - Buttons, links and cards ease on hover and press with the shared `ease-smooth` token: pills dip on press (`active:scale-97`), arrows nudge, underlines draw. Transition only paint and transform properties.
+- **Every section animates in (owner rule, from midline-mercantile).** Each section is wrapped in `<Reveal>` with `data-reveal` on its main blocks (2 to 6 per section). A CSS-only welcome screen (`welcome-screen.tsx`, `.welcome` in `globals.css`) plays on every full load, under 2 seconds, and is skipped under reduced motion. Ambient motion (ticker, parallax) uses transform and opacity only. Numbers would use a count-up, but the site shows no unconfirmed figures.
 - Overlays (menu) open and close with motion: the menu grows as a circle from its button and its links rise in. Forms show their state ("Opening your email app…") instead of changing silently.
 - Route changes, once there is more than one page, use React `<ViewTransition>` with GSAP (read `node_modules/next/dist/docs/01-app/02-guides/view-transitions.md` first). No hard cuts, no white flash.
 - Under `prefers-reduced-motion: reduce`, all of this becomes instant, never broken.
@@ -231,7 +236,7 @@ docs/source/            Client source files (gitignored)
 - LCP < 2.0s, CLS < 0.05, TBT < 200ms, INP < 200ms. First-load JS per route < 150 KB gzip.
 - Images: `next/image`, static imports from `src/assets/images/`, WebP (Turbopack cannot read AVIF; `next/image` serves AVIF/WebP at request time). Only the LCP image, the hero photo, gets `preload`.
 - Video: lazy (`preload="none"` below the fold, `metadata` in the hero), no layout shift (reserve the aspect ratio), total video weight on the homepage at most 4 MB.
-- Fonts: `next/font` only, Newsreader and Geist only.
+- Fonts: `next/font` only, Outfit and Geist only.
 - No client-side fetching for static content. Third-party scripts through `next/script` with `lazyOnload`. `next/dynamic` for heavy client pieces below the fold.
 
 ## 14. Accessibility: WCAG 2.2 AA

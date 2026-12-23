@@ -19,6 +19,10 @@ export const SITE = {
 
 // TODO(confirm): Meduk's phone and street address. The page shows the country only until then.
 // Add a phone row once a number is confirmed.
+// The owner's logo spells the company out as "Medical UK Pharma"; the site text uses the short name
+// "Meduk Pharma". TODO(confirm): which one is the legal and trading name.
+export const LOGO_WORDMARK = "Medical UK Pharma";
+
 export const CONTACT = {
   email: "info@medukpharma.com",
   country: "United Kingdom",

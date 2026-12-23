@@ -1,19 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Newsreader } from "next/font/google";
+import { Geist, Outfit } from "next/font/google";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { WelcomeScreen } from "@/components/layout/welcome-screen";
 import { SITE } from "@/content/site";
 
 import "./globals.css";
 
-// Variable with an optical-size axis: the serif turns sturdier at small sizes and finer at display sizes.
-const display = Newsreader({
+// A geometric sans, close to the heavy letters of the logo's wordmark.
+const display = Outfit({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
   display: "swap",
-  variable: "--font-newsreader",
+  variable: "--font-outfit",
 });
 
 const sans = Geist({
@@ -42,19 +41,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f3",
+  themeColor: "#f5f9fc",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body>
+      {/* Browser extensions such as ColorZilla add attributes to <body> before React loads. */}
+      <body suppressHydrationWarning>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:bg-paper focus:px-4 focus:text-forest-700"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:bg-surface focus:px-4 focus:text-blue-700"
         >
           Skip to content
         </a>
+        <WelcomeScreen />
         <SiteHeader />
         {children}
         <SiteFooter />
