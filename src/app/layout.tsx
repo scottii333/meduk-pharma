@@ -4,6 +4,7 @@ import { Geist, Outfit } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WelcomeScreen } from "@/components/layout/welcome-screen";
+import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { SITE } from "@/content/site";
 
 import "./globals.css";
@@ -55,6 +56,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SmoothScroll />
         <WelcomeScreen />
         <SiteHeader />
         {children}

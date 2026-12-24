@@ -165,9 +165,10 @@
     display: none;
   }
 
-  /* Every in-page link glides to its section; reduced motion jumps instead (rule below). */
+  /* Every in-page link glides to its section; reduced motion jumps instead (rule below). SmoothScroll
+     adds the attribute after load: a glide still running then is cut off by ScrollTrigger's refresh. */
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html[data-smooth] {
       scroll-behavior: smooth;
     }
   }
