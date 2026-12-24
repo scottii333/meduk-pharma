@@ -2,29 +2,48 @@
 
 import { useRef, type ReactNode } from "react";
 
-import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { replayOnScroll } from "@/components/motion/replay-on-scroll";
+import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
 
 type RevealProps = {
   className?: string;
   children: ReactNode;
 };
 
-const RISE = { distance: 48, duration: 0.9, stagger: 0.1, start: "top 88%" } as const;
-// `data-reveal="mask"` rises out of a fixed line at its own bottom edge: the clip shrinks as fast as it climbs.
-const HIDDEN = {
-  rise: { y: RISE.distance, autoAlpha: 0 },
-  mask: { yPercent: 100, clipPath: "inset(0% 0% 100% 0%)" },
-  image: { clipPath: "inset(100% 0% 0% 0%)", scale: 1.12 },
-  line: { scaleX: 0 },
+const ITEMS = "[data-reveal], [data-reveal-children] > *";
+const NO_CLIP = "inset(0% 0% 0% 0%)";
+
+// Each kind animates only its own properties, so a plain rise never clips what hangs over its edge.
+const MOVES = {
+  // Opacity, not visibility: a link that is still waiting must stay reachable by keyboard.
+  rise: { hidden: { y: 48, opacity: 0 }, shown: { y: 0, opacity: 1 } },
+  // For lists that swipe: moving up or down would make them scroll vertically.
+  side: { hidden: { x: 72, opacity: 0 }, shown: { x: 0, opacity: 1 } },
+  // Rises out of a fixed line at its own bottom edge: the clip shrinks as fast as it climbs.
+  mask: {
+    hidden: { yPercent: 100, clipPath: "inset(0% 0% 100% 0%)" },
+    shown: { yPercent: 0, clipPath: NO_CLIP, clearProps: "clipPath" },
+  },
+  // Wipes in from the right along the diagonal of the K.
+  cut: {
+    hidden: { clipPath: "polygon(124% 0%, 124% 0%, 124% 100%, 100% 100%)" },
+    shown: {
+      clipPath: "polygon(24% 0%, 124% 0%, 124% 100%, 0% 100%)",
+      clearProps: "clipPath",
+      duration: 1.3,
+    },
+  },
 } as const;
 
-const hiddenFor = (kind?: string) =>
-  kind === "mask" || kind === "image" || kind === "line" ? HIDDEN[kind] : HIDDEN.rise;
+const moveOf = (item: HTMLElement) => {
+  const kind = item.dataset.reveal;
+  return kind === "mask" || kind === "cut" || kind === "side" ? MOVES[kind] : MOVES.rise;
+};
 
 /**
- * `data-reveal="image"` wipes a photo up while it settles from a zoom. Brings each `[data-reveal]` child into place the first time it scrolls into view; children that
- * arrive together follow one another. They are only hidden after hydration, so nothing is lost
- * without JS or with reduced motion.
+ * Brings each `[data-reveal]` element, and each child of a `[data-reveal-children]`, into place every
+ * time it scrolls into view. They are only hidden after hydration, so nothing is lost without JS or
+ * with reduced motion.
  */
 export function Reveal({ className, children }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -33,24 +52,15 @@ export function Reveal({ className, children }: RevealProps) {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const items = gsap.utils.toArray<HTMLElement>("[data-reveal]");
-        items.forEach((item) => gsap.set(item, hiddenFor(item.dataset.reveal)));
-        ScrollTrigger.batch(items, {
-          start: RISE.start,
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              y: 0,
-              yPercent: 0,
-              scale: 1,
-              scaleX: 1,
-              autoAlpha: 1,
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: RISE.duration,
+        return replayOnScroll(gsap.utils.toArray<HTMLElement>(ITEMS), {
+          hide: (item) => gsap.set(item, { ...moveOf(item).hidden, overwrite: true }),
+          show: (item, delay) =>
+            gsap.to(item, {
+              duration: 0.9,
+              delay,
               ease: "power3.out",
-              stagger: RISE.stagger,
               overwrite: true,
-              clearProps: "clipPath,scale",
+              ...moveOf(item).shown,
             }),
         });
       });

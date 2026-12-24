@@ -1,7 +1,7 @@
 // Homepage copy. Short and on point (AGENTS.md §11); every fact traces to the company profile.
 
 export const HERO = {
-  // The last word is set in italic.
+  // The last word is set in the bright blue.
   headline: "Medicines developed and delivered across",
   headlineEmphasis: "borders.",
   location: "Based in the United Kingdom.",
@@ -13,5 +13,4 @@ export const HERO = {
   ],
   contactCta: "Contact us",
   servicesCta: "Our services",
-  scroll: "Scroll",
 } as const;

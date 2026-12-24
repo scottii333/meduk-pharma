@@ -4,7 +4,7 @@ export const CONTACT_SECTION = {
   title: "Contact",
   intro: "Tell us what you need. We reply by email.",
   rows: { email: "Email", country: "Based in" },
-  group: { label: "Group", link: "Visit Midline Investment" },
+  group: { label: "Member of" },
 } as const;
 
 export const CONTACT_FORM = {

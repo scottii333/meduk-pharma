@@ -39,16 +39,16 @@
   --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
 
-  /* Fluid from 320px to 1440px, capped at the laptop scale (AGENTS.md §9): 36→56, 28→40, 24→40, 26→44px. */
+  /* Fluid from 320px to 1440px, capped at the laptop scale (AGENTS.md §9): 36→56, 28→40, 24→36, 26→44px. */
   --text-display: clamp(2.25rem, 1.7rem + 2.3vw, 3.5rem);
   --text-display--line-height: 1.04;
   --text-title: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
   --text-title--line-height: 1.1;
   --tracking-display: -0.025em;
-  /* The scrubbed statement never drops below 24px: its faded words rely on the 3:1 large-text contrast. */
-  --text-statement: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);
+  /* The sentence inside the About capsule. */
+  --text-statement: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
   --text-statement--line-height: 1.25;
-  --text-row: clamp(1.625rem, 1.2rem + 1.9vw, 2.75rem);
+  --text-row: clamp(1.625rem, 0.9rem + 2vw, 2.75rem);
   --text-row--line-height: 1.1;
 
   /* Shapes. Type A sections keep these round; type B sections zero all but the band (see .shape-sharp). */
@@ -69,23 +69,6 @@
 
   /* The hero photo settles from a slight zoom on the first paint; CSS runs it, so it never waits for JS. */
   --animate-photo-settle: photo-settle 1.8s var(--ease-smooth) both;
-
-  /* The values ticker moves by exactly one copy of its words, so the loop never jumps. */
-  --animate-marquee: marquee 45s linear infinite;
-
-  --animate-marquee-reverse: marquee-reverse 60s linear infinite;
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  @keyframes marquee-reverse {
-    from {
-      transform: translateX(-50%);
-    }
-  }
 
   @keyframes photo-settle {
     from {
@@ -238,7 +221,7 @@
 
 /* Welcome on every full load: the logo on white, a line in the logo's colours draws under it, then the
    white sheet lifts away with a curved bottom edge. Pure CSS, so it never waits for JavaScript and is
-   gone after 1.9 seconds; reduced motion skips it. */
+   gone after 1.6 seconds; reduced motion skips it. */
 .welcome {
   position: fixed;
   inset: 0;
@@ -248,12 +231,12 @@
   background: var(--color-surface);
   border-radius: 0 0 50% 50% / 0 0 10vh 10vh;
   animation:
-    welcome-lift 0.75s var(--ease-smooth) 1.1s forwards,
-    welcome-gone 0s linear 1.9s forwards;
+    welcome-lift 0.7s var(--ease-smooth) 0.85s forwards,
+    welcome-gone 0s linear 1.55s forwards;
 }
 
 .welcome-logo {
-  animation: welcome-pop 0.7s var(--ease-smooth) both;
+  animation: welcome-pop 0.6s var(--ease-smooth) both;
 }
 
 .welcome-line {
@@ -263,7 +246,7 @@
   margin: 1.5rem auto 0;
   transform-origin: left;
   background-image: linear-gradient(90deg, #1988b7 0%, #0e5378 45%, #062946 100%);
-  animation: welcome-draw 0.8s var(--ease-smooth) 0.25s both;
+  animation: welcome-draw 0.65s var(--ease-smooth) 0.15s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

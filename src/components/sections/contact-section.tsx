@@ -8,60 +8,63 @@ import { CONTACT_FORM, CONTACT_SECTION } from "@/content/contact";
 import { SERVICES } from "@/content/services";
 import { CONTACT, GROUP } from "@/content/site";
 
-const TERM = "text-sm font-semibold tracking-widest text-sky-300 uppercase";
+const TERM = "text-base text-sky-100";
 const INTERESTS = [...SERVICES.map((service) => service.name), CONTACT_FORM.otherInterest];
 
 /**
- * Contact. Type B sheet. Signature move: the email address is set as one oversized line that is the whole row's
- * link, so the primary action is the biggest thing on the navy sheet; the form, on a plain white
- * panel, sits beside two quiet facts.
+ * Contact (type B sheet). Signature move: the oversized email address stays pinned beside the form, so
+ * the short way to reach us is always on screen; the white form panel has the K's cut in its corner.
  */
 export function ContactSection() {
   return (
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand py-24 text-surface lg:py-32"
+      className="shape-sharp on-dark relative isolate -mt-10 py-24 text-surface lg:py-28"
     >
-      <SheetExpand />
+      <SheetExpand under="bg-paper" />
       <Reveal>
-        <Container className="flex flex-col gap-12 lg:gap-16">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-            <h2
-              id="contact-title"
-              data-reveal="mask"
-              className="font-display text-title tracking-display"
+        <Container className="grid gap-12 lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-10 lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+            <div className="flex flex-col gap-3">
+              <h2
+                id="contact-title"
+                data-reveal="mask"
+                className="font-display text-title tracking-display"
+              >
+                {CONTACT_SECTION.title}
+              </h2>
+              <p data-reveal className="font-display text-2xl leading-snug">
+                {CONTACT_SECTION.intro}
+              </p>
+            </div>
+            <a
+              data-reveal
+              href={`mailto:${CONTACT.email}`}
+              aria-label={`${CONTACT_SECTION.rows.email}: ${CONTACT.email}`}
+              className="group relative flex min-h-16 min-w-0 items-center justify-between gap-3 pb-4 transition-colors duration-300 ease-smooth hover:text-signal"
             >
-              {CONTACT_SECTION.title}
-            </h2>
-            <p data-reveal className="text-base text-sky-300 lg:text-lg">
-              {CONTACT_SECTION.intro}
-            </p>
-          </div>
-
-          <a
-            data-reveal
-            href={`mailto:${CONTACT.email}`}
-            aria-label={`${CONTACT_SECTION.rows.email}: ${CONTACT.email}`}
-            className="group flex min-w-0 items-center justify-between gap-4 border-y border-sky-300/25 py-8 transition-colors duration-300 ease-smooth hover:text-signal lg:py-12"
-          >
-            {/* The size follows the width so the whole address stays on one line from 320px up. */}
-            <span className="min-w-0 font-display text-[clamp(1.05rem,5.4vw,3.5rem)] leading-tight tracking-display break-all">
-              {CONTACT.email}
-            </span>
-            <span
-              aria-hidden="true"
-              className="flex size-9 shrink-0 items-center justify-center rounded-chip border border-sky-300/40 transition-[background-color,border-color,color,scale] duration-300 ease-smooth group-hover:border-signal group-hover:bg-signal group-hover:text-navy-950 group-active:scale-95 sm:size-11 lg:size-16"
-            >
-              <ArrowUpRight className="size-5 transition-transform duration-300 ease-smooth group-hover:translate-x-0.5 group-hover:-translate-y-0.5 lg:size-7" />
-            </span>
-          </a>
-
-          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-            <dl className="flex flex-col gap-6 lg:col-span-4 lg:self-start">
+              {/* The size follows the width, so the whole address stays on one line from 320px up. */}
+              <span className="min-w-0 font-display text-[clamp(1.25rem,6.6vw,3rem)] leading-tight tracking-display whitespace-nowrap lg:text-[clamp(1.7rem,2.5vw,2.25rem)]">
+                {CONTACT.email}
+              </span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="size-6 shrink-0 transition-transform duration-300 ease-smooth group-hover:translate-x-1 group-hover:-translate-y-1 lg:size-8"
+              />
+              {/* A bright line draws over the quiet one on hover and focus. */}
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-px bg-sky-300/50" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-signal transition-[scale] duration-500 ease-smooth group-hover:scale-x-100 group-focus-visible:scale-x-100"
+              />
+            </a>
+            <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-[auto_1fr] xl:gap-10">
               <div data-reveal>
                 <dt className={TERM}>{CONTACT_SECTION.rows.country}</dt>
-                <dd className="mt-1 font-display text-3xl">{CONTACT.country}</dd>
+                <dd className="mt-1 flex min-h-11 items-center font-display text-xl">
+                  {CONTACT.country}
+                </dd>
               </div>
               <div data-reveal>
                 <dt className={TERM}>{CONTACT_SECTION.group.label}</dt>
@@ -70,20 +73,27 @@ export function ContactSection() {
                     href={GROUP.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 font-medium underline-offset-5 transition-colors duration-300 ease-smooth hover:text-signal hover:underline"
+                    className="inline-flex min-h-11 items-center gap-1.5 font-display text-xl underline-offset-5 transition-colors duration-300 ease-smooth hover:text-signal hover:underline"
                   >
-                    {CONTACT_SECTION.group.link}
+                    {GROUP.name}
                     <span className="sr-only"> (opens in a new tab)</span>
-                    <ArrowUpRight aria-hidden="true" className="size-4" />
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
                   </a>
                 </dd>
               </div>
             </dl>
-            {/* The scroll target stays still: a link that lands on a rising box ends up under the header. */}
-            <div id="contact-form" className="min-w-0 lg:col-span-8">
-              <div data-reveal className="bg-surface p-6 text-ink sm:p-8 lg:p-10">
-                <ContactForm interests={INTERESTS} />
-              </div>
+          </div>
+          {/* The scroll target stays still: a link that lands on a rising box ends up under the header. */}
+          <div id="contact-form" className="min-w-0 lg:col-span-7">
+            {/* Once only: a form must not leave and return while someone is filling it in. */}
+            <div data-once className="on-light relative isolate p-6 pt-10 text-ink sm:p-8 lg:p-10">
+              {/* Only this layer moves and is cut, so the fields keep their focus rings and their own entrance. */}
+              <span
+                aria-hidden="true"
+                data-reveal
+                className="absolute inset-0 -z-10 bg-surface slice-tr"
+              />
+              <ContactForm interests={INTERESTS} />
             </div>
           </div>
         </Container>

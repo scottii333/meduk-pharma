@@ -14,36 +14,41 @@ const LIST = {
 } as const;
 
 /**
- * What we do. Type B: a rounded sheet over the hero, every part inside square. Signature move: on laptops a pinned sliced stage follows the hovered service; on phones
- * the same four photos swipe as sliced cards.
+ * What we do (type B sheet). Signature move: one tall photo cut along the arm of the K, and the next
+ * service's photo sweeps in along that same cut; phones swipe the four as cards.
  */
 export function ServicesSection() {
   return (
     <section
       id="services"
       aria-labelledby="services-title"
-      className="shape-sharp on-dark relative -mt-10 rounded-t-band bg-brand py-24 text-surface lg:py-32"
+      className="shape-sharp on-dark relative isolate -mt-10 py-24 text-surface lg:py-28"
     >
-      <SheetExpand />
+      <SheetExpand under="bg-navy-950" />
       <Reveal>
-        <Container className="flex flex-col gap-12 lg:gap-16">
-          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-16">
-            <h2
-              id="services-title"
-              data-reveal="mask"
-              className="font-display text-title tracking-display lg:col-span-5"
-            >
-              {SERVICES_SECTION.title}
-            </h2>
-            <div data-reveal className="flex flex-col items-start gap-5 lg:col-span-7">
-              <p className="max-w-md text-base text-sky-300 lg:text-lg">{SERVICES_SECTION.intro}</p>
+        <Container>
+          {/* ServiceStage pins its photo to the right side of this box. */}
+          <div className="relative flex flex-col gap-10 lg:min-h-[41rem] lg:justify-between lg:gap-12">
+            <div className="flex flex-col gap-4 lg:w-1/2">
+              <h2
+                id="services-title"
+                data-reveal="mask"
+                className="font-display text-title tracking-display"
+              >
+                {SERVICES_SECTION.title}
+              </h2>
+              <p data-reveal className="max-w-lg font-display text-2xl leading-snug">
+                {SERVICES_SECTION.intro}
+              </p>
+            </div>
+            <ServiceCards {...LIST} className="lg:hidden" />
+            <ServiceStage {...LIST} className="hidden lg:block" />
+            <div data-reveal>
               <ButtonLink href="#contact" variant="signal" hasArrow>
                 {SERVICES_SECTION.cta}
               </ButtonLink>
             </div>
           </div>
-          <ServiceCards {...LIST} className="lg:hidden" />
-          <ServiceStage {...LIST} className="hidden lg:grid" />
         </Container>
       </Reveal>
     </section>

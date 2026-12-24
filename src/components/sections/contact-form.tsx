@@ -68,6 +68,7 @@ export function ContactForm({ interests }: { interests: readonly string[] }) {
   return (
     <form
       noValidate
+      data-reveal-children
       onSubmit={handleSubmit}
       aria-labelledby="contact-form-title"
       className="grid grid-cols-1 gap-5 sm:grid-cols-2"

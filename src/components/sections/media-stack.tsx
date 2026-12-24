@@ -8,18 +8,28 @@ type MediaStackProps = {
   sizes: string;
 };
 
-/** Photos stacked in one frame: each one up to `active` is wiped up over the one before it. */
+// Both shapes lean the same way, so the edge keeps the angle of the K's arm while it sweeps across.
+const SHOWN = "[clip-path:polygon(24%_0,124%_0,124%_100%,0_100%)]";
+const WAITING = "[clip-path:polygon(124%_0,124%_0,124%_100%,100%_100%)]";
+
+/** Photos stacked in one sliced frame: each one up to `active` is swept in over the one before it. */
 export function MediaStack({ items, active, sizes }: MediaStackProps) {
   return items.map((media, index) => (
     <div
       key={media.alt}
       className={cn(
-        "absolute inset-0 transition-[clip-path,scale] duration-900 ease-smooth",
-        index <= active ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(100%_0_0_0)]",
-        index === active ? "scale-100" : "scale-110",
+        "absolute inset-0 overflow-hidden transition-[clip-path] duration-900 ease-smooth",
+        index <= active ? SHOWN : WAITING,
       )}
     >
-      <MediaFrame media={media} sizes={sizes} />
+      <div
+        className={cn(
+          "absolute inset-0 transition-[scale] duration-900 ease-smooth",
+          index === active ? "scale-100" : "scale-110",
+        )}
+      >
+        <MediaFrame media={media} sizes={sizes} />
+      </div>
     </div>
   ));
 }

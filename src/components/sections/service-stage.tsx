@@ -17,62 +17,46 @@ type ServiceStageProps = {
 };
 
 /**
- * Laptops: a pinned sliced stage on the left shows the media of whichever service the pointer or
- * keyboard is on; the services are large type rows on the right.
+ * Laptops: the services as large type on the left; the photo on the right, placed against the nearest
+ * positioned parent, follows whichever service the pointer or keyboard is on.
  */
 export function ServiceStage({ label, services, href, actionLabel, className }: ServiceStageProps) {
   const [active, setActive] = useState(0);
 
   return (
-    <div className={cn("grid grid-cols-12 items-start gap-16", className)}>
-      <div className="sticky top-28 col-span-5">
-        <div
-          aria-hidden="true"
-          className="relative aspect-4/5 overflow-hidden bg-navy-950 slice-tr"
-        >
-          <MediaStack items={services.map((item) => item.media)} active={active} sizes="28rem" />
-        </div>
+    <>
+      <div
+        aria-hidden="true"
+        data-reveal="cut"
+        className={cn("absolute inset-y-0 right-0 w-[52%]", className)}
+      >
+        <MediaStack items={services.map((item) => item.media)} active={active} sizes="55rem" />
       </div>
-      <ul aria-label={label} className="col-span-7">
+      <ul aria-label={label} className={cn("relative w-[54%]", className)}>
         {services.map(({ name }, index) => (
-          <li key={name} data-reveal className="border-t border-sky-300/25 last:border-b">
+          <li key={name} data-reveal>
             <a
               href={href}
               onClick={() => requestServiceEnquiry(name)}
               onMouseEnter={() => setActive(index)}
               onFocus={() => setActive(index)}
-              className={cn(
-                "group/row -mx-4 flex min-h-28 items-center gap-8 px-4 py-5 transition-[background-color,color] duration-500 ease-smooth focus-visible:outline-offset-0",
-                index === active ? "bg-surface text-ink" : "text-surface",
-              )}
+              data-active={index === active}
+              className="group/row inline-flex min-h-18 items-center text-sky-300 transition-colors duration-500 ease-smooth data-[active=true]:text-surface"
             >
+              {/* The arrow slides in from the left and pushes the name along; both move by transform. */}
               <span
                 aria-hidden="true"
-                className={cn(
-                  "w-7 shrink-0 text-sm font-semibold transition-colors duration-500 ease-smooth",
-                  index === active ? "text-blue-700" : "text-signal",
-                )}
-              >
-                0{index + 1}
-              </span>
-              <span className="min-w-0 flex-1 font-display text-row">
-                <span className="sr-only">{actionLabel}</span> {name}
-              </span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "inline-flex size-11 shrink-0 items-center justify-center rounded-chip border transition-[background-color,color,border-color,rotate] duration-500 ease-smooth",
-                  index === active
-                    ? "-rotate-45 border-blue-700 bg-blue-700 text-surface"
-                    : "border-current",
-                )}
+                className="-mr-11 inline-flex size-11 shrink-0 -translate-x-4 items-center justify-center bg-signal text-navy-950 opacity-0 transition-[translate,opacity] duration-500 ease-smooth group-data-[active=true]/row:translate-x-0 group-data-[active=true]/row:opacity-100"
               >
                 <ArrowRight className="size-5" />
+              </span>
+              <span className="font-display text-row transition-[translate] duration-500 ease-smooth group-data-[active=true]/row:translate-x-15">
+                <span className="sr-only">{actionLabel}</span> {name}
               </span>
             </a>
           </li>
         ))}
       </ul>
-    </div>
+    </>
   );
 }

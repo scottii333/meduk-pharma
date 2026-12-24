@@ -20,45 +20,42 @@ type ServiceCardsProps = {
   className?: string;
 };
 
-/** Phones and tablets: photo cards with a sliced corner that swipe sideways with scroll snap. */
+/** Phones and tablets: tall photos that swipe sideways, each cut at the foot to make room for its name. */
 export function ServiceCards({ label, services, href, actionLabel, className }: ServiceCardsProps) {
   return (
     <ul
       aria-label={label}
       className={cn(
-        "relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:scroll-px-6 sm:px-6",
+        "relative -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 py-1 sm:-mx-6 sm:scroll-px-6 sm:px-6",
         className,
       )}
     >
-      {services.map(({ name, media }, index) => (
-        <li key={name} className="w-[78%] shrink-0 snap-start sm:w-[44%]">
+      {services.map(({ name, media }) => (
+        <li key={name} data-reveal="side" className="w-[78%] shrink-0 snap-start sm:w-[44%]">
           <a
             href={href}
             onClick={() => requestServiceEnquiry(name)}
-            className="group/card flex flex-col gap-4"
+            className="group/card relative block aspect-3/4 bg-navy-950"
           >
             <span
-              data-reveal="image"
-              className="relative block aspect-4/5 overflow-hidden bg-sky-200 slice-tr"
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden [clip-path:polygon(0_0,100%_0,100%_62%,0_80%)]"
             >
               <MediaFrame
                 media={media}
-                sizes="(min-width: 640px) 44vw, 78vw"
+                sizes="(min-width: 640px) 78vw, 110vw"
                 className="transition-transform duration-700 ease-smooth group-focus-visible/card:scale-105 group-active/card:scale-105"
               />
+            </span>
+            <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+              <span className="min-w-0 font-display text-lg leading-tight break-words text-surface min-[375px]:text-xl sm:text-2xl">
+                <span className="sr-only">{actionLabel}</span> {name}
+              </span>
               <span
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 inline-flex size-12 items-center justify-center bg-surface text-ink transition-[background-color,color] duration-300 ease-smooth group-active/card:bg-signal"
+                className="inline-flex size-11 shrink-0 items-center justify-center bg-signal text-navy-950 transition-colors duration-300 ease-smooth group-active/card:bg-surface"
               >
                 <ArrowRight className="size-5" />
-              </span>
-            </span>
-            <span className="flex items-baseline gap-3">
-              <span aria-hidden="true" className="w-6 shrink-0 text-sm font-semibold text-signal">
-                0{index + 1}
-              </span>
-              <span className="min-w-0 flex-1 font-display text-xl leading-tight break-words text-surface sm:text-2xl">
-                <span className="sr-only">{actionLabel}</span> {name}
               </span>
             </span>
           </a>

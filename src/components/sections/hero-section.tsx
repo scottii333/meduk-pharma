@@ -6,19 +6,18 @@ import { HERO } from "@/content/home";
 import { MEDIA } from "@/content/media";
 
 /**
- * Type A (square edges, round parts). The loop video fills the screen under the logo's gradient, with
- * the plain headline on top. Phones start from the gradient alone and fade the video in, so the
- * headline stays the first thing painted. HeroParallax drifts the video on scroll; copy never moves.
+ * Hero (type A). Signature move: the loop video owns the upper screen and all copy sits at its foot;
+ * phones start from the gradient alone, so the headline stays the first thing painted.
  */
 export function HeroSection() {
   return (
-    // Pulled up under the transparent sticky header (5rem).
+    // Pulled up under the sticky header (5rem).
     <section
       id="top"
       aria-labelledby="hero-title"
       className="on-dark -mt-20 bg-navy-950 text-surface"
     >
-      <HeroParallax className="relative isolate flex min-h-svh flex-col overflow-hidden pt-20 pb-10 lg:h-svh">
+      <HeroParallax className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden pt-28 pb-18 lg:h-svh">
         <div data-photo className="absolute inset-0 -z-20 animate-photo-settle">
           <MediaFrame
             media={MEDIA.hero}
@@ -28,25 +27,28 @@ export function HeroSection() {
             isPosterHiddenOnPhone
           />
         </div>
-        {/* The logo's gradient over the video: strong behind the copy, lighter where the video shows. */}
+        {/* The logo's gradient tints the video; the shade under it grows towards the copy. */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-brand opacity-65 md:opacity-50"
+          className="absolute inset-0 -z-10 bg-brand opacity-60 md:opacity-35"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-linear-to-r from-navy-950/75 via-navy-950/35 to-navy-950/5"
+          className="absolute inset-0 -z-10 bg-linear-to-t from-navy-950 via-navy-950/70 via-40% to-navy-950/0"
         />
         <div
           data-shade
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-navy-950 opacity-0"
         />
-        <Container className="flex min-h-0 flex-1 items-center py-8 lg:py-10">
-          <div className="flex max-w-2xl flex-col gap-6 lg:max-w-3xl">
-            <h1 id="hero-title" className="font-display text-display tracking-display">
-              {HERO.headline} <em className="text-signal not-italic">{HERO.headlineEmphasis}</em>
-            </h1>
+        <Container className="grid gap-x-16 gap-y-6 lg:grid-cols-12 lg:items-end">
+          <h1
+            id="hero-title"
+            className="font-display text-display tracking-display lg:col-span-7 xl:col-span-8"
+          >
+            {HERO.headline} <em className="text-signal not-italic">{HERO.headlineEmphasis}</em>
+          </h1>
+          <div className="flex flex-col gap-6 lg:col-span-5 xl:col-span-4">
             <p className="text-base text-sky-100 lg:text-lg">
               {HERO.location} {HERO.group}
             </p>
@@ -60,16 +62,12 @@ export function HeroSection() {
             </div>
           </div>
         </Container>
-        <Container className="hidden md:block">
-          <div className="flex items-center gap-10 border-t border-sky-300/30 py-6 text-sm text-sky-100">
+        <Container className="mt-10 hidden md:block">
+          <ul className="grid grid-cols-3 gap-8 border-t border-sky-300/30 pt-5 text-sm text-sky-100">
             {HERO.facts.map((fact) => (
-              <span key={fact}>{fact}</span>
+              <li key={fact}>{fact}</li>
             ))}
-            <span className="ml-auto flex items-center gap-3 font-semibold text-surface">
-              {HERO.scroll}
-              <span aria-hidden="true" className="h-px w-12 bg-surface/60" />
-            </span>
-          </div>
+          </ul>
         </Container>
       </HeroParallax>
     </section>
