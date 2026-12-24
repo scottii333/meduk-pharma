@@ -213,9 +213,14 @@
     @apply outline-2 outline-offset-2 outline-blue-700;
   }
 
-  /* Dark bands flip the ring to the light blue. */
+  /* Dark bands flip the ring to white, the only colour with 3:1 on the gradient's light end; a white
+     panel on them flips it back. */
   .on-dark :focus-visible {
-    @apply outline-signal;
+    @apply outline-surface;
+  }
+
+  .on-dark .on-light :focus-visible {
+    @apply outline-blue-700;
   }
 
   @media (prefers-reduced-motion: reduce) {
